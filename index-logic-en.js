@@ -233,7 +233,7 @@ const problemsData = {
         content: `
             <p class="font-bold text-sky-450 text-base md:text-lg mb-4">Automatic Valve Isolation & Immediate Peace of Mind</p>
             <p class="mb-4 text-slate-300 font-semibold leading-relaxed">How I implement this in your home:</p>
-            <p class="mb-4 text-slate-300">Tiny, subtle, wireless <strong class="text-white">leak pucks</strong> are placed at high-hazard spots: behind washing devices, near boilers, or under kitchen sink lines. We align these with an automated shut-off valve on the main supply line.</p>
+            <p class="mb-4 text-slate-300">Tiny, subtle, wireless <strong class="text-white">leak pucks</strong> are placed at high-hazard spots: behind washing devices, near boilers, or under kitchen sink lines. I pair these with an automated shut-off valve on the main supply line.</p>
             <ul class="space-y-3 text-slate-300 text-sm md:text-base">
                 <li class="flex gap-2">
                     <span class="text-emerald-400 font-bold shrink-0">✓</span> 
@@ -279,7 +279,7 @@ const problemsData = {
         content: `
             <p class="font-bold text-sky-450 text-base md:text-lg mb-4">Granular Room-by-Room Heating Profiles & Dramatic Energy Reduction</p>
             <p class="mb-4 text-slate-300 font-semibold leading-relaxed">How I implement this in your home:</p>
-            <p class="mb-4 text-slate-300">Traditional radiator heads are replaced with digital <strong class="text-white">Smart Radiator Valves</strong>. For central boiler or floor assemblies, we wire in sleek, local smart wall thermostats (often coordinating with an electrician).</p>
+            <p class="mb-4 text-slate-300">Traditional radiator heads are replaced with digital <strong class="text-white">Smart Radiator Valves</strong>. For central boiler or floor assemblies, a licensed electrician wires in sleek, local smart wall thermostats according to my setup plan.</p>
             <ul class="space-y-3 text-slate-300 text-sm md:text-base">
                 <li class="flex gap-2">
                     <span class="text-emerald-400 font-bold shrink-0">✓</span> 
@@ -333,7 +333,7 @@ const problemsData = {
                 </li>
                 <li class="flex gap-2">
                     <span class="text-emerald-400 font-bold shrink-0">✓</span> 
-                    <div><strong>Biometric Core Mapping:</strong> If integrated with our fingerprint deadbolt, the system logs which family member accessed the doorway, initiating specific arrival scripts.</div>
+                    <div><strong>Biometric Core Mapping:</strong> If integrated with a fingerprint deadbolt, the system logs which family member accessed the doorway, initiating specific arrival scripts.</div>
                 </li>
                 <li class="flex gap-2">
                     <span class="text-emerald-400 font-bold shrink-0">✓</span> 
