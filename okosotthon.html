@@ -78,11 +78,18 @@
     }
     </script>
     
+    <meta property="og:site_name" content="HelyiOkos">
+    <meta property="og:locale" content="hu_HU">
     <meta property="og:title" content="HelyiOkos - Okosotthon Rendszerek Helyi Vezérléssel">
     <meta property="og:description" content="Felejtse el a lassú felhős szervereket. Megoldásaimmal az adatai a falakon belül maradnak.">
-    <meta property="og:image" content="https://helyiokos.com/HelyiOkos.png"> 
+    <meta property="og:image" content="https://helyiokos.com/HelyiOkos.png">
+    <meta property="og:image:alt" content="HelyiOkos – Okosotthon rendszerek helyi vezérléssel">
     <meta property="og:url" content="https://helyiokos.com/okosotthon.html">
     <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="HelyiOkos - Okosotthon Rendszerek Helyi Vezérléssel">
+    <meta name="twitter:description" content="Felejtse el a lassú felhős szervereket. Megoldásaimmal az adatai a falakon belül maradnak.">
+    <meta name="twitter:image" content="https://helyiokos.com/HelyiOkos.png">
     
     <link rel="icon" type="image/png" href="HelyiOkos.png">
     <link rel="apple-touch-icon" href="HelyiOkos.png">
@@ -684,7 +691,7 @@
             <!-- Mobile Actions (Language Switcher + Hamburger) -->
             <div class="flex xl:hidden items-center gap-2">
                 <a href="okosotthon-en.html" class="flex items-center gap-1.5 px-2 py-1 bg-slate-900 border border-slate-800 rounded-lg text-xs font-bold text-slate-300 hover:text-white cursor-pointer select-none" title="Change Language to English">
-                    <img src="flag-en.svg" alt="English flag" class="w-4 h-3 object-cover rounded-xs"> <span class="text-[10px]">EN</span>
+                    <img src="flag-en.svg" alt="English flag" class="w-4 h-3 object-cover rounded-xs"> <span class="text-[10px]"><span class="sr-only">Nyelv: </span>EN</span>
                 </a>
                 <button id="menu-btn" class="p-2 text-white hover:text-sky-400 transition-colors" aria-label="Menü">
                     <i data-lucide="menu" class="w-7 h-7"></i>
@@ -694,14 +701,14 @@
         <!-- Mobile Dropdown Menu -->
         <div id="mobile-menu" class="hidden xl:hidden absolute top-full left-0 w-full bg-slate-950/95 backdrop-blur-2xl border-b border-slate-800 shadow-2xl">
             <div class="flex flex-col py-2">
-                <a href="#features" class="mobile-nav-link" onclick="document.getElementById('mobile-menu')?.classList.add('hidden')">Előnyök</a>
-                <a href="#concept" class="mobile-nav-link" onclick="document.getElementById('mobile-menu')?.classList.add('hidden')">Működés</a>
-                <a href="#usage" class="mobile-nav-link" onclick="document.getElementById('mobile-menu')?.classList.add('hidden')">Vezérlés</a>
-                <a href="#about" class="mobile-nav-link" onclick="document.getElementById('mobile-menu')?.classList.add('hidden')">Rólam</a>
-                <a href="#devices" class="mobile-nav-link" onclick="document.getElementById('mobile-menu')?.classList.add('hidden')">Eszközök</a>
-                <a href="javascript:void(0)" onclick="openConfiguratorModal(); document.getElementById('mobile-menu')?.classList.add('hidden');" class="mobile-nav-link text-sky-400 font-bold">Kalkulátor</a>
-                <a href="#contact" class="mobile-nav-link" onclick="document.getElementById('mobile-menu')?.classList.add('hidden')">Kapcsolat</a>
-                <a href="index.html" class="mobile-nav-link text-emerald-400 font-bold bg-emerald-950/10 border border-emerald-500/20 px-3.5 py-2.5 rounded-xl block tracking-wide mt-1" onclick="document.getElementById('mobile-menu')?.classList.add('hidden')">Szállásadóknak</a>
+                <a href="#features" class="mobile-nav-link" onclick="document.getElementById('mobile-menu')?.classList.add('hidden')">Élethelyzetek és előnyök</a>
+                <a href="#concept" class="mobile-nav-link" onclick="document.getElementById('mobile-menu')?.classList.add('hidden')">Helyi rendszer működése</a>
+                <a href="#usage" class="mobile-nav-link" onclick="document.getElementById('mobile-menu')?.classList.add('hidden')">Vezérlési módok</a>
+                <a href="#about" class="mobile-nav-link" onclick="document.getElementById('mobile-menu')?.classList.add('hidden')">Bemutatkozás</a>
+                <a href="#devices" class="mobile-nav-link" onclick="document.getElementById('mobile-menu')?.classList.add('hidden')">Választható eszközök</a>
+                <a href="javascript:void(0)" onclick="openConfiguratorModal(); document.getElementById('mobile-menu')?.classList.add('hidden');" class="mobile-nav-link text-sky-400 font-bold">Okosotthon tervező</a>
+                <a href="#contact" class="mobile-nav-link" onclick="document.getElementById('mobile-menu')?.classList.add('hidden')">Kapcsolat és árajánlat</a>
+                <a href="index.html" class="mobile-nav-link text-emerald-400 font-bold bg-emerald-950/10 border border-emerald-500/20 px-3.5 py-2.5 rounded-xl block tracking-wide mt-1" onclick="document.getElementById('mobile-menu')?.classList.add('hidden')">Automatizálás szállásadóknak</a>
                 <a href="okosotthon-en.html" class="mobile-nav-link flex items-center gap-2.5 text-slate-200" onclick="document.getElementById('mobile-menu')?.classList.add('hidden')">
                     <img src="flag-en.svg" alt="English flag" class="w-5 h-3.5 object-cover rounded-xs"> Change Language (EN)
                 </a>
@@ -789,16 +796,16 @@
                     <div class="inline-flex px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/35 text-[10px] sm:text-xs uppercase font-extrabold text-emerald-400 tracking-widest mb-4">
                         🏨 Szállásadóknak / Airbnb & Booking
                     </div>
-                    <h3 class="text-xl sm:text-2xl font-display font-black text-white leading-tight mb-2">
+                    <p class="text-xl sm:text-2xl font-display font-black text-white leading-tight mb-2">
                         Airbnb vagy Booking apartmant üzemeltet?
-                    </h3>
+                    </p>
                     <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl font-medium">
                         Rezsicsökkentés, automatikus check-out mód, okos zár és vendégélmény növelés speciális csomagokkal.
                     </p>
                 </div>
                 <div class="shrink-0 w-full md:w-auto">
                     <a href="index.html" class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#0052cc] hover:bg-[#0042bb] text-white font-black rounded-xl transition-all shadow-lg hover:shadow-[#0052cc]/20 hover:-translate-y-0.5 active:translate-y-0 text-sm md:text-base">
-                        Szállásadók speciális ajánlata →
+                        Okosabb szálláshely csomagok megtekintése →
                     </a>
                 </div>
             </div>
@@ -1024,7 +1031,7 @@
             </h2>
             
             <div class="about-container">
-                <h2 class="about-title mb-2 text-center md:text-left w-full">Üdvözlöm! Nagy Levente vagyok.</h2>
+                <p class="about-title mb-2 text-center md:text-left w-full">Üdvözlöm! Nagy Levente vagyok.</p>
                 <div class="flex flex-wrap justify-center md:justify-start gap-2 mb-6">
                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 text-xs sm:text-sm font-black text-sky-450 uppercase tracking-widest">
                         <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i> Rendszer- és alkalmazás-üzemeltető technikus
@@ -1349,10 +1356,10 @@
 
                 <!-- FEJLÉC: Mindig azonos -->
                 <div class="border-b border-slate-800/80 pb-4 pr-10">
-                    <h2 class="text-xl sm:text-2xl font-display font-black text-white flex items-center gap-3">
+                    <p class="text-xl sm:text-2xl font-display font-black text-white flex items-center gap-3">
                         <i data-lucide="calculator" class="w-8 h-8 text-sky-400 animate-pulse"></i>
                         Intelligens Okosotthon Tervező
-                    </h2>
+                    </p>
                     <p class="text-slate-400 text-xs sm:text-sm mt-1">
                         Válaszoljon néhány egyszerű kérdésre, és a tervező azonnal összeállítja az optimális, privát és biztonságos eszközkészletet a becsült árakkal együtt!
                     </p>
@@ -1792,7 +1799,7 @@
                     <div class="w-14 h-14 bg-emerald-500/10 border border-emerald-500/30 rounded-full flex items-center justify-center mx-auto text-emerald-400">
                         <i data-lucide="check" class="w-8 h-8"></i>
                     </div>
-                    <h3 class="text-xl sm:text-2xl font-display font-black text-white">Ajánlatkérés elküldve!</h3>
+                    <p class="text-xl sm:text-2xl font-display font-black text-white">Ajánlatkérés elküldve!</p>
                     <p class="text-sm text-slate-300">
                         Kedves <span id="success-user-name" class="font-bold text-sky-400"></span>, sikeresen összeállította a személyre szabott rendszerét! Az ajánlatkérését sikeresen rögzítettem.
                     </p>
@@ -1933,9 +1940,9 @@
                         <div class="absolute inset-0 bg-gradient-to-br from-sky-500/5 to-transparent pointer-events-none"></div>
                         
                         <div class="relative z-10 text-left">
-                            <h3 class="text-lg sm:text-xl font-display font-black text-white mb-1">
+                            <p class="text-lg sm:text-xl font-display font-black text-white mb-1">
                                 Gyors Költségkalkuláció
-                            </h3>
+                            </p>
                             <p class="text-xs text-slate-400 mb-6 leading-relaxed">
                                 Válassza ki ingatlana alapadatait az azonnali becsült árkalkulációhoz!
                             </p>
@@ -2012,7 +2019,7 @@
                         <div class="relative z-10 p-5 rounded-2xl border border-sky-400/20 bg-sky-500/5 flex flex-col sm:flex-row items-center justify-between gap-4">
                             <div class="text-left">
                                 <span class="text-[9px] font-black uppercase tracking-widest text-sky-400 block mb-0.5">Várható komplett költség beépítéssel:</span>
-                                <strong id="mini-calc-total" class="font-display font-black text-white text-xl sm:text-2xl tracking-normal">--- Ft</strong>
+                                <span id="mini-calc-total" class="font-display font-black text-white text-xl sm:text-2xl tracking-normal block">--- Ft</span>
                                 <span class="text-[9px] text-slate-400 block mt-0.5">*Tartalmazza az offline szervert és a programozást is</span>
                             </div>
                             <div class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto shrink-0">
@@ -2030,9 +2037,21 @@
             </div>
         </section>
 
-        <footer class="mt-32 pt-12 border-t border-slate-900 text-center text-sm text-slate-600 flex flex-col items-center gap-4">
+        <footer class="mt-32 pt-12 border-t border-slate-900 text-center text-sm text-slate-600 flex flex-col items-center gap-5">
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Megosztás:</span>
+                <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fhelyiokos.com%2Fokosotthon.html" target="_blank" rel="noopener noreferrer" aria-label="Megosztás Facebookon" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-slate-900 hover:bg-[#1877F2] border border-slate-800 hover:border-[#1877F2] text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all">
+                    <i data-lucide="facebook" class="w-4 h-4"></i> Facebook
+                </a>
+                <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fhelyiokos.com%2Fokosotthon.html" target="_blank" rel="noopener noreferrer" aria-label="Megosztás LinkedInen" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-slate-900 hover:bg-[#0A66C2] border border-slate-800 hover:border-[#0A66C2] text-slate-200 hover:text-white rounded-xl text-xs font-semibold transition-all">
+                    <i data-lucide="linkedin" class="w-4 h-4"></i> LinkedIn
+                </a>
+                <a href="https://wa.me/?text=HelyiOkos%20%E2%80%93%20Okosotthon%20helyi%20vez%C3%A9rl%C3%A9ssel%20https%3A%2F%2Fhelyiokos.com%2Fokosotthon.html" target="_blank" rel="noopener noreferrer" aria-label="Megosztás WhatsAppon" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-slate-900 hover:bg-[#25D366] border border-slate-800 hover:border-[#25D366] text-slate-200 hover:text-slate-950 rounded-xl text-xs font-semibold transition-all">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+                </a>
+            </div>
             <a href="index.html" class="inline-flex items-center gap-1.5 text-slate-400 hover:text-sky-400 transition-colors font-semibold py-1">
-                <i data-lucide="arrow-left" class="w-4 h-4"></i> Vissza a főoldalra (Szállásadóknak)
+                <i data-lucide="arrow-left" class="w-4 h-4"></i> Vissza a főoldalra: szálláshely-automatizálás
             </a>
             <p>© 2026 Nagy Levente EV. | Rendszerüzemeltetési pontosság az Ön otthonában.</p>
         </footer>
@@ -2062,7 +2081,7 @@
                 <div class="absolute bottom-4 left-6 right-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 w-[calc(100%-3rem)]">
                     <div>
                         <span id="modal-badge" class="name-badge mb-2 inline-block">Okoseszköz</span>
-                        <h3 id="modal-title" class="text-xl sm:text-2xl md:text-3xl font-display font-black text-white leading-tight">Okosotthon kiegészítő részletek</h3>
+                        <p id="modal-title" class="text-xl sm:text-2xl md:text-3xl font-display font-black text-white leading-tight">Okosotthon kiegészítő részletek</p>
                     </div>
                     <div id="modal-price" class="text-sky-400 font-display font-black text-sm sm:text-base shrink-0 bg-slate-950/80 px-4 py-2 rounded-2xl border border-sky-500/30 self-start sm:self-end"></div>
                 </div>
@@ -2101,7 +2120,7 @@
                 </div>
                 <div>
                     <span class="text-sky-400 font-bold tracking-wider text-xs uppercase block mb-1">Így oldom meg ezt a problémát</span>
-                    <h3 id="problem-title" class="text-xl sm:text-2xl font-display font-black text-white leading-tight">Problémamegoldás</h3>
+                    <p id="problem-title" class="text-xl sm:text-2xl font-display font-black text-white leading-tight">Problémamegoldás</p>
                 </div>
             </div>
             
@@ -2141,7 +2160,7 @@
                 </div>
                 <div>
                     <span class="text-emerald-400 font-bold tracking-wider text-xs uppercase block mb-1">Gyors csomag-ajánlat</span>
-                    <h3 class="text-xl font-display font-black text-white leading-tight">Igény elküldése</h3>
+                    <p class="text-xl font-display font-black text-white leading-tight">Igény elküldése</p>
                 </div>
             </div>
             
@@ -2168,7 +2187,7 @@
 
                 <div class="p-3 bg-slate-950 rounded-xl border border-slate-850/50 space-y-1">
                     <span class="text-[9px] uppercase font-bold text-slate-500 block">Kalkulált csomagérték:</span>
-                    <strong id="mini-form-total-display" class="text-emerald-400 font-display font-black text-base">--- Ft</strong>
+                    <span id="mini-form-total-display" class="text-emerald-400 font-display font-black text-base block">--- Ft</span>
                 </div>
 
                 <button type="submit" id="mini-submit-btn" class="w-full py-3.5 bg-emerald-500 hover:bg-emerald-450 text-slate-950 font-black text-xs uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg">
@@ -4106,10 +4125,10 @@ ${has230V ? "\n*A fenti ár a 230V fali bekötések és szelepek mögötti fizik
     <div id="cookie-banner" class="fixed bottom-0 left-0 right-0 z-50 p-4 md:p-6 translate-y-full transition-all duration-500 ease-out hidden">
         <div class="max-w-4xl mx-auto bg-slate-950 border border-slate-800 rounded-2xl shadow-2xl p-5 md:p-6 flex flex-col md:flex-row items-center justify-between gap-4 backdrop-blur-xl bg-opacity-95">
             <div class="flex-1 text-center md:text-left">
-                <h4 class="text-white text-sm font-bold tracking-wider uppercase mb-1.5 flex items-center justify-center md:justify-start gap-2 font-display">
+                <p class="text-white text-sm font-bold tracking-wider uppercase mb-1.5 flex items-center justify-center md:justify-start gap-2 font-display">
                     <i data-lucide="cookie" class="w-4 h-4 text-emerald-400"></i>
                     Sütik (Cookie-k) használata
-                </h4>
+                </p>
                 <p class="text-xs text-slate-300 leading-relaxed max-w-2xl">
                     A weboldal fejlesztése és a felhasználói élmény optimalizálása céljából anonim látogatottsági adatokat mérek a Google Analytics segítségével. Kérem, járuljon hozzá a statisztikai sütik futtatásához!
                 </p>
