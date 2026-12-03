@@ -56,6 +56,10 @@
         {
           "@type": "AdministrativeArea",
           "name": "Pest County"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Komárom-Esztergom County"
         }
       ],
       "description": "Automated climate control, noise monitoring, water leak detection, and keyless guest entry tailored for Airbnb, Booking, and short-term rental hosts in Hungary."
@@ -299,6 +303,24 @@
         .faq-item[data-open="true"] .faq-chevron {
             transform: rotate(180deg);
         }
+
+        .details-drawer {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.4s ease;
+        }
+        .details-drawer[data-open="true"] {
+            grid-template-rows: 1fr;
+        }
+        .details-drawer-inner {
+            overflow: hidden;
+        }
+        .details-chevron {
+            transition: transform 0.3s ease;
+        }
+        #toggle-details-btn[aria-expanded="true"] .details-chevron {
+            transform: rotate(180deg);
+        }
     </style>
 </head>
 <body class="bg-slate-950">
@@ -310,15 +332,11 @@
                 <img src="HelyiOkos.png" alt="HelyiOkos Logo" width="32" height="32" class="w-8 h-8 object-contain">
                 <span>HelyiOkos</span>
             </a>
-            <div class="hidden xl:flex items-center gap-0.5">
-                <a href="#solutions" class="nav-link">Solutions</a>
-                <a href="#addons" class="nav-link">Add-ons</a>
-                <a href="#in-practice" class="nav-link">In Practice</a>
-                <a href="#system-demo" class="nav-link">Demo</a>
-                <a href="#process" class="nav-link">Process</a>
-                <a href="#about" class="nav-link">About</a>
+            <div class="hidden xl:flex items-center gap-1">
+                <a href="#system-overview" class="nav-link">System</a>
+                <a href="#solutions" class="nav-link">Packages</a>
                 <a href="#estimator" class="nav-link">Estimator</a>
-                <a href="#faq" class="nav-link">FAQ</a>
+                <a href="#booking" class="nav-link">Booking</a>
                 <a href="#contact" class="nav-link">Contact</a>
                 <a href="okosotthon-en.html" class="nav-link text-emerald-400 font-extrabold border border-emerald-500/30 rounded-xl px-3.5 py-1.5 bg-emerald-950/20 hover:bg-emerald-500/10 transition-all ml-2 text-sm tracking-wider">
                     SmartHome
@@ -340,15 +358,12 @@
         <!-- Mobile Dropdown Menu -->
         <div id="mobile-menu" class="hidden xl:hidden absolute top-full left-0 w-full bg-slate-950/95 backdrop-blur-2xl border-b border-slate-900 shadow-2xl">
             <div class="flex flex-col py-2">
-                <a href="#solutions" class="mobile-nav-link">Rental packages</a>
-                <a href="#addons" class="mobile-nav-link">Add-on automations</a>
-                <a href="#in-practice" class="mobile-nav-link">How it works in practice</a>
-                <a href="#system-demo" class="mobile-nav-link">System demo</a>
-                <a href="#process" class="mobile-nav-link">Setup process</a>
-                <a href="#about" class="mobile-nav-link">Meet Levente</a>
+                <a href="#system-overview" class="mobile-nav-link">System overview</a>
+                <a href="#solutions" class="mobile-nav-link">Packages &amp; Discounts</a>
                 <a href="#estimator" class="mobile-nav-link text-sky-400">Property quote estimator</a>
-                <a href="#faq" class="mobile-nav-link">Frequently asked questions</a>
+                <a href="#booking" class="mobile-nav-link">Book consultation</a>
                 <a href="#contact" class="mobile-nav-link">Direct contact</a>
+                <a href="#more-info" class="mobile-nav-link text-slate-300">Detailed guide &amp; FAQ</a>
                 <a href="okosotthon-en.html" class="mobile-nav-link text-emerald-400 font-bold">
                     Residential Smart Home
                 </a>
@@ -448,162 +463,148 @@
             </div>
         </header>
 
-        <!-- PROBLEM SECTION -->
-        <section id="problems" class="mb-24 md:mb-32 scroll-reveal">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="inline-flex px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-xs sm:text-sm uppercase font-extrabold text-amber-400 tracking-widest mb-4">
-                    Everyday hosting situations
-                </span>
-                <h2 class="text-3xl sm:text-4xl font-display font-black text-white leading-tight mb-4">
-                    Familiar challenges in running a rental property?
-                </h2>
-                <p class="text-slate-400 text-base sm:text-lg leading-relaxed">
-                    Short-term hosting brings recurring situations with unnecessary utility waste and daily coordination that smarter short-term rentals can prevent through thoughtful host automation.
+        <!-- 2. STATIC SYSTEM OVERVIEW CARD (ZERO-CLICK) -->
+        <section id="system-overview" class="mb-20 md:mb-24 scroll-reveal">
+            <div class="bg-slate-900/50 border border-slate-800 rounded-3xl sm:rounded-[2.5rem] p-6 sm:p-8 md:p-10 backdrop-blur-xl shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-sky-400/70 to-transparent opacity-60"></div>
+
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 mb-6 border-b border-slate-800/90">
+                    <div>
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-amber-500/10 border border-amber-500/35 text-xs font-extrabold uppercase tracking-wider text-amber-300 mb-3">
+                            <i data-lucide="monitor" class="w-3.5 h-3.5"></i>
+                            Demo example · Simulated view (not real client data)
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-display font-black text-white leading-tight">
+                            What does the system monitor and automate for you at a glance?
+                        </h2>
+                    </div>
+                    <a href="#estimator" class="inline-flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wider text-sky-400 hover:text-sky-300 whitespace-nowrap shrink-0">
+                        Jump to estimator <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- 4 Static Capability Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
+                    <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">AC status</span>
+                            <i data-lucide="snowflake" class="w-5 h-5 text-sky-400"></i>
+                        </div>
+                        <div>
+                            <div class="text-xl font-display font-black text-white tabular-nums mb-1.5">Auto · 22 °C</div>
+                            <p class="text-xs sm:text-sm text-sky-300 font-medium leading-relaxed">
+                                Pauses when windows stay open, shifts to eco mode between guest stays.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Window status</span>
+                            <i data-lucide="door-open" class="w-5 h-5 text-emerald-400"></i>
+                        </div>
+                        <div>
+                            <div class="text-xl font-display font-black text-white tabular-nums mb-1.5">Open detection</div>
+                            <p class="text-xs sm:text-sm text-emerald-300 font-medium leading-relaxed">
+                                Discreet contact sensor flags open windows or balcony doors.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Noise level</span>
+                            <i data-lucide="volume-2" class="w-5 h-5 text-amber-400"></i>
+                        </div>
+                        <div>
+                            <div class="text-xl font-display font-black text-white tabular-nums mb-1.5">Decibel threshold</div>
+                            <p class="text-xs sm:text-sm text-amber-300 font-medium leading-relaxed">
+                                Alerts on sustained loud noise – never records speech or audio.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Water sensor</span>
+                            <i data-lucide="droplet" class="w-5 h-5 text-rose-400"></i>
+                        </div>
+                        <div>
+                            <div class="text-xl font-display font-black text-white tabular-nums mb-1.5">24/7 Protection</div>
+                            <p class="text-xs sm:text-sm text-slate-300 font-medium leading-relaxed">
+                                Sends immediate alerts upon leak detection near bathrooms or appliances.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="text-xs text-slate-400 text-center">
+                    Sample unit (simulated states) – the exact set of active features is tailored individually for every installation.
                 </p>
             </div>
-
-            <ul class="grid grid-cols-1 md:grid-cols-2 gap-6 list-none p-0 m-0">
-                <!-- Problem 1 -->
-                <li class="feature-card border border-slate-800/90 flex items-start gap-4">
-                    <div class="feature-icon text-sky-400 shrink-0">
-                        <i data-lucide="wind" class="w-6 h-6"></i>
-                    </div>
-                    <div>
-                        <p class="text-xl font-display font-bold text-white mb-2">
-                            1. Air conditioning running unnecessarily
-                        </p>
-                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-                            Guests leave windows or balcony doors open while the air conditioner keeps running.
-                        </p>
-                    </div>
-                </li>
-
-                <!-- Problem 2 -->
-                <li class="feature-card border border-slate-800/90 flex items-start gap-4">
-                    <div class="feature-icon text-amber-400 shrink-0">
-                        <i data-lucide="volume-2" class="w-6 h-6"></i>
-                    </div>
-                    <div>
-                        <p class="text-xl font-display font-bold text-white mb-2">
-                            2. Loud guests
-                        </p>
-                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-                            An unauthorized gathering or party in an apartment can quickly lead to neighbor complaints and disputes.
-                        </p>
-                    </div>
-                </li>
-
-                <!-- Problem 3 -->
-                <li class="feature-card border border-slate-800/90 flex items-start gap-4">
-                    <div class="feature-icon text-rose-400 shrink-0">
-                        <i data-lucide="droplets" class="w-6 h-6"></i>
-                    </div>
-                    <div>
-                        <p class="text-xl font-display font-bold text-white mb-2">
-                            3. Unexpected water leaks
-                        </p>
-                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-                            A leaking pipe or malfunctioning appliance can cause serious water damage if noticed too late.
-                        </p>
-                    </div>
-                </li>
-
-                <!-- Problem 4 -->
-                <li class="feature-card border border-slate-800/90 flex items-start gap-4">
-                    <div class="feature-icon text-emerald-400 shrink-0">
-                        <i data-lucide="key-round" class="w-6 h-6"></i>
-                    </div>
-                    <div>
-                        <p class="text-xl font-display font-bold text-white mb-2">
-                            4. Key handovers and check-ins
-                        </p>
-                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-                            Handing over physical keys in person and coordinating delayed guest arrivals can consume a lot of time.
-                        </p>
-                    </div>
-                </li>
-            </ul>
         </section>
 
-        <!-- Section Divider -->
-        <div class="flex items-center gap-4 mb-20 md:mb-28 opacity-50 scroll-reveal">
-            <div class="h-px flex-1 bg-slate-800"></div>
-            <div class="w-2 h-2 rounded-full bg-sky-500 shadow-[0_0_15px_rgba(56,189,248,0.8)]"></div>
-            <div class="h-px w-12 bg-slate-800"></div>
-        </div>
-
-        <!-- SOLUTION PACKAGES -->
-        <section id="solutions" class="mb-24 md:mb-32 scroll-reveal">
-            <div class="text-center max-w-2xl mx-auto mb-14">
-                <span class="inline-flex px-3.5 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-xs sm:text-sm uppercase font-extrabold text-sky-400 tracking-widest mb-4">
-                    Targeted packages & guide pricing
-                </span>
+        <!-- 3. SOLUTION PACKAGES + DISCOUNTS -->
+        <section id="solutions" class="mb-20 md:mb-24 scroll-reveal">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <p class="text-xs sm:text-sm uppercase font-extrabold text-sky-400 tracking-[0.18em] mb-3">
+                    Packages &amp; starting guide prices
+                </p>
                 <h2 class="text-3xl sm:text-4xl font-display font-black text-white leading-tight mb-4">
-                    Host automation packages for smarter short-term rentals
+                    Choose the protection your apartment needs
                 </h2>
                 <p class="text-slate-400 text-base sm:text-lg leading-relaxed">
-                    Every apartment has different technical characteristics: the prices below are indicative starting guide prices including core hardware and setup, and I confirm the exact final figure after assessing your property.
+                    Every package price includes hardware and complete setup as a starting guide – final pricing is confirmed after an on-site check.
                 </p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
-                
+
                 <!-- PACKAGE 1: KLÍMAŐR -->
                 <article class="bg-slate-900/55 border border-slate-800 hover:border-sky-500/45 rounded-[2rem] p-7 sm:p-8 flex flex-col justify-between backdrop-blur-xl transition-all duration-300 shadow-xl">
                     <div>
-                        <div class="flex items-center justify-between gap-3 mb-5">
-                            <div class="w-12 h-12 rounded-2xl bg-sky-500/10 border border-sky-500/25 flex items-center justify-center text-sky-400">
-                                <i data-lucide="snowflake" class="w-6 h-6"></i>
+                        <div class="flex items-center gap-3.5 mb-6">
+                            <div class="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-500/25 flex items-center justify-center text-sky-400 shrink-0">
+                                <i data-lucide="snowflake" class="w-5 h-5"></i>
                             </div>
-                            <span class="px-3 py-1 rounded-full bg-slate-950 border border-slate-800 text-xs font-bold text-slate-300">
-                                Core climate package
-                            </span>
+                            <p class="text-xs font-extrabold uppercase tracking-wider text-sky-400">
+                                For lower utility bills
+                            </p>
                         </div>
 
-                        <h3 class="text-2xl sm:text-3xl font-display font-black text-white tracking-tight mb-1">
-                            KLÍMAŐR
+                        <h3 class="text-2xl sm:text-3xl font-display font-black text-white tracking-tight mb-2">
+                            KlímaŐr
                         </h3>
-                        <p class="text-sm font-bold uppercase tracking-wider text-sky-400 mb-4">
-                            Climate control & utility protection
-                        </p>
-                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6 pb-6 border-b border-slate-800/80">
-                            Stop air conditioning from running unnecessarily when it is not needed.
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed pb-6 mb-6 border-b border-slate-800/80">
+                            Stop air conditioning from cooling an empty apartment or running with open windows.
                         </p>
 
                         <ul class="space-y-3.5 text-sm sm:text-base text-slate-200 mb-8">
                             <li class="flex items-start gap-2.5">
                                 <i data-lucide="check" class="w-4 h-4 text-sky-400 shrink-0 mt-1"></i>
-                                <span>Contact sensors on windows or balcony doors.</span>
+                                <span>Automatically pauses the AC whenever a window or balcony door stays open.</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <i data-lucide="check" class="w-4 h-4 text-sky-400 shrink-0 mt-1"></i>
-                                <span>Compatible AC control interface.</span>
+                                <span>Switch to energy-saving changeover mode between guests with one tap.</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <i data-lucide="check" class="w-4 h-4 text-sky-400 shrink-0 mt-1"></i>
-                                <span>Automatic AC control when a window stays open.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i data-lucide="check" class="w-4 h-4 text-sky-400 shrink-0 mt-1"></i>
-                                <span>Remote status monitoring.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i data-lucide="check" class="w-4 h-4 text-sky-400 shrink-0 mt-1"></i>
-                                <span>Eco mode between guest stays.</span>
+                                <span>Check from anywhere whether cooling or heating is currently running.</span>
                             </li>
                         </ul>
                     </div>
 
-                    <div class="pt-5 border-t border-slate-800/70">
-                        <div class="text-center mb-4">
+                    <div class="pt-6 border-t border-slate-800/75">
+                        <div class="mb-5">
                             <div class="text-2xl sm:text-3xl font-display font-black text-white tabular-nums">
                                 <span class="text-base sm:text-lg font-bold text-sky-400">from </span>179,900 HUF
                             </div>
-                            <p class="text-xs text-slate-400 font-medium mt-1">Starting guide price · Hardware & setup included</p>
+                            <p class="text-xs text-slate-400 font-medium mt-1">Hardware &amp; full setup included</p>
                         </div>
-                        <button type="button" onclick="selectPackageForInquiry('klimavezérlés', 'KlímaŐr – Climate Control & Utility Protection')" class="w-full py-3.5 px-5 bg-slate-950 hover:bg-sky-500 text-sky-400 hover:text-slate-950 border border-sky-500/40 hover:border-sky-400 font-extrabold text-sm uppercase tracking-wider rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2">
-                            I want this solution
-                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        <button type="button" onclick="selectPackageForInquiry('klimavezérlés', 'KlímaŐr – Climate Control &amp; Utility Protection')" class="w-full py-3.5 px-5 bg-slate-950 hover:bg-sky-500 text-sky-400 hover:text-slate-950 border border-sky-500/40 hover:border-sky-400 font-extrabold text-sm uppercase tracking-wider rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap">
+                            Select this package
+                            <i data-lucide="arrow-right" class="w-4 h-4 shrink-0"></i>
                         </button>
                     </div>
                 </article>
@@ -611,61 +612,54 @@
                 <!-- PACKAGE 2 (FEATURED CENTER): APARTMANŐR -->
                 <article class="bg-gradient-to-b from-slate-900/90 to-slate-950/95 border-2 border-emerald-500/60 hover:border-emerald-400 rounded-[2rem] p-7 sm:p-8 flex flex-col justify-between backdrop-blur-xl transition-all duration-300 shadow-2xl shadow-emerald-950/30 relative lg:-translate-y-2">
                     <div>
-                        <div class="flex items-center justify-between gap-3 mb-5">
-                            <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-center text-emerald-400">
-                                <i data-lucide="layers" class="w-6 h-6"></i>
+                        <div class="flex items-center gap-3.5 mb-6">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-center text-emerald-400 shrink-0">
+                                <i data-lucide="layers" class="w-5 h-5"></i>
                             </div>
-                            <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-xs font-extrabold uppercase tracking-wider text-emerald-300">
-                                Best value · Modular
-                            </span>
+                            <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">
+                                Complete peace of mind · Most popular
+                            </p>
                         </div>
 
-                        <h3 class="text-2xl sm:text-3xl font-display font-black text-white tracking-tight mb-1">
-                            APARTMANŐR
+                        <h3 class="text-2xl sm:text-3xl font-display font-black text-white tracking-tight mb-2">
+                            ApartmanŐr
                         </h3>
-                        <p class="text-sm font-bold uppercase tracking-wider text-emerald-400 mb-4">
-                            Customizable modular complex system
-                        </p>
-                        <p class="text-sm sm:text-base text-slate-200 leading-relaxed mb-6 pb-6 border-b border-slate-800/80">
-                            A modular central setup: I only include the functions your apartment genuinely needs—at a significantly better combined starting price than buying standalone systems separately.
+                        <p class="text-sm sm:text-base text-slate-200 leading-relaxed pb-6 mb-6 border-b border-slate-800/80">
+                            When you want climate waste, loud noise, and unexpected water leaks handled from one place.
                         </p>
 
                         <ul class="space-y-3.5 text-sm sm:text-base text-slate-200 mb-8">
                             <li class="flex items-start gap-2.5">
                                 <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-1"></i>
-                                <span>Freely mix core modules: KlímaŐr, CsendŐr, and water leak detection as needed.</span>
+                                <span>Includes every KlímaŐr and CsendŐr feature in one coordinated setup.</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-1"></i>
-                                <span>Optional add-ons: smart lock, heating control, or booking calendar automation.</span>
+                                <span>Water leak detection alerts you early before a drip turns into costly damage.</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-1"></i>
-                                <span>Central management dashboard for clear oversight of your selected devices.</span>
+                                <span>Manage everything comfortably from one clear central dashboard.</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-1"></i>
-                                <span>Custom alerts and changeover routines built around your active modules.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-1"></i>
-                                <span>Expandable step by step—extra sensors can be added later at lower incremental cost.</span>
+                                <span>Easy to expand later with smart locks or heating control whenever needed.</span>
                             </li>
                         </ul>
                     </div>
 
-                    <div class="pt-5 border-t border-emerald-500/25">
-                        <div class="text-center mb-4">
+                    <div class="pt-6 border-t border-emerald-500/25">
+                        <div class="mb-5">
                             <div class="text-2xl sm:text-3xl font-display font-black text-white tabular-nums">
                                 <span class="text-base sm:text-lg font-bold text-emerald-400">from </span>279,900 HUF
                             </div>
                             <p class="text-xs text-emerald-300/90 font-semibold mt-1">
-                                Multiple features in one system · Better value than separate packages
+                                Climate, noise &amp; water protection + central dashboard
                             </p>
                         </div>
-                        <button type="button" onclick="selectPackageForInquiry('apartmanor', 'ApartmanŐr – Modular Setup')" class="w-full py-3.5 px-5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm uppercase tracking-wider rounded-xl transition-all cursor-pointer shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2">
-                            Build my system
-                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        <button type="button" onclick="selectPackageForInquiry('apartmanor', 'ApartmanŐr – Complete Apartment Protection')" class="w-full py-3.5 px-5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm uppercase tracking-wider rounded-xl transition-all cursor-pointer shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 whitespace-nowrap">
+                            Customize this package
+                            <i data-lucide="arrow-right" class="w-4 h-4 shrink-0"></i>
                         </button>
                     </div>
                 </article>
@@ -673,538 +667,130 @@
                 <!-- PACKAGE 3: CSENDŐR -->
                 <article class="bg-slate-900/55 border border-slate-800 hover:border-amber-500/45 rounded-[2rem] p-7 sm:p-8 flex flex-col justify-between backdrop-blur-xl transition-all duration-300 shadow-xl">
                     <div>
-                        <div class="flex items-center justify-between gap-3 mb-5">
-                            <div class="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-center text-amber-400">
-                                <i data-lucide="volume-2" class="w-6 h-6"></i>
+                        <div class="flex items-center gap-3.5 mb-6">
+                            <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-center text-amber-400 shrink-0">
+                                <i data-lucide="volume-2" class="w-5 h-5"></i>
                             </div>
-                            <span class="px-3 py-1 rounded-full bg-slate-950 border border-slate-800 text-xs font-bold text-slate-300">
-                                Standalone noise protection
-                            </span>
+                            <p class="text-xs font-extrabold uppercase tracking-wider text-amber-400">
+                                For quiet nights &amp; neighbor protection
+                            </p>
                         </div>
 
-                        <h3 class="text-2xl sm:text-3xl font-display font-black text-white tracking-tight mb-1">
-                            CSENDŐR
+                        <h3 class="text-2xl sm:text-3xl font-display font-black text-white tracking-tight mb-2">
+                            CsendŐr
                         </h3>
-                        <p class="text-sm font-bold uppercase tracking-wider text-amber-400 mb-4">
-                            Noise monitoring & neighbor protection
-                        </p>
-                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6 pb-6 border-b border-slate-800/80">
-                            Get alerted in time if excessive noise builds up at your property.
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed pb-6 mb-6 border-b border-slate-800/80">
+                            Find out early when guests get too loud, before neighbors have to call.
                         </p>
 
                         <ul class="space-y-3.5 text-sm sm:text-base text-slate-200 mb-6">
                             <li class="flex items-start gap-2.5">
                                 <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-1"></i>
-                                <span>Decibel noise level sensor.</span>
+                                <span>Decibel-based noise monitoring tuned to your quiet-hours threshold.</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-1"></i>
-                                <span>Configurable noise threshold.</span>
+                                <span>Sends an instant alert to your phone if high noise continues.</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-1"></i>
-                                <span>Time-based noise monitoring.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-1"></i>
-                                <span>Nighttime quiet hours schedule.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-1"></i>
-                                <span>Instant notification to the host.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-1"></i>
-                                <span>Optional guest notification, where supported by the chosen system.</span>
+                                <span>Measures volume only – never records voices or audio clips.</span>
                             </li>
                         </ul>
 
-                        <!-- Highlighted Privacy Callout -->
-                        <div class="p-4 rounded-2xl bg-amber-500/5 border border-amber-500/25 mb-6">
-                            <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-amber-400 mb-1.5">
-                                <i data-lucide="shield-alert" class="w-4 h-4"></i>
-                                Privacy and transparency
-                            </div>
-                            <p class="text-sm text-slate-300 leading-relaxed">
-                                The system measures sound pressure levels only and never records conversations or audio clips. Guests must be informed of the sensor's presence, and placement must comply with booking platform rules.
-                            </p>
-                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed pt-4 border-t border-slate-800/70 mb-6">
+                            Privacy: guests must be informed about the noise sensor in your listing details.
+                        </p>
                     </div>
 
-                    <div class="pt-5 border-t border-slate-800/70">
-                        <div class="text-center mb-4">
+                    <div class="pt-6 border-t border-slate-800/75">
+                        <div class="mb-5">
                             <div class="text-2xl sm:text-3xl font-display font-black text-white tabular-nums">
-                                <span class="text-base sm:text-lg font-bold text-amber-400">from </span>199,900 HUF
+                                <span class="text-base sm:text-lg font-bold text-amber-400">from </span>79,900 HUF
                             </div>
-                            <p class="text-xs text-slate-400 font-medium mt-1">Starting guide price · Hardware & setup included</p>
+                            <p class="text-xs text-slate-400 font-medium mt-1">Hardware &amp; full setup included</p>
                         </div>
-                        <button type="button" onclick="selectPackageForInquiry('zajfigyelés', 'CsendŐr – Noise Monitoring & Neighbor Protection')" class="w-full py-3.5 px-5 bg-slate-950 hover:bg-amber-400 text-amber-400 hover:text-slate-950 border border-amber-500/40 hover:border-amber-400 font-extrabold text-sm uppercase tracking-wider rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2">
-                            I want this solution
-                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        <button type="button" onclick="selectPackageForInquiry('zajfigyelés', 'CsendŐr – Noise Monitoring &amp; Neighbor Protection')" class="w-full py-3.5 px-5 bg-slate-950 hover:bg-amber-400 text-amber-400 hover:text-slate-950 border border-amber-500/40 hover:border-amber-400 font-extrabold text-sm uppercase tracking-wider rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap">
+                            Select this package
+                            <i data-lucide="arrow-right" class="w-4 h-4 shrink-0"></i>
                         </button>
                     </div>
                 </article>
 
             </div>
 
-            <!-- Transparent Pricing Notice (Non-fixed starting prices & technical factors) -->
-            <div class="mt-8 p-5 sm:p-6 rounded-2xl bg-slate-900/55 border border-slate-800/90 max-w-4xl mx-auto flex items-start gap-3.5">
-                <i data-lucide="shield-check" class="w-5 h-5 text-sky-400 shrink-0 mt-0.5"></i>
-                <div class="text-sm text-slate-300 leading-relaxed space-y-1.5">
-                    <p class="font-bold text-white">
-                        Important about pricing: listed amounts are starting guide prices, not fixed rates.
-                    </p>
-                    <p>
-                        The final investment depends on apartment size and sensor count, compatibility with your existing AC or heating equipment, on-site Wi-Fi and network coverage, and any unexpected technical conditions (such as extra interface modules or special mounting requirements). I always provide a clear, itemized final quote upfront after assessing your property.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- ADD-ON SERVICES -->
-        <section id="addons" class="mb-24 md:mb-32 scroll-reveal">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="inline-flex px-3.5 py-1 rounded-full bg-slate-900 border border-slate-700 text-xs sm:text-sm uppercase font-extrabold text-sky-400 tracking-widest mb-4">
-                    Modular expansion options
-                </span>
-                <h2 class="text-3xl sm:text-4xl font-display font-black text-white leading-tight mb-4">
-                    Add-on services
-                </h2>
-                <p class="text-slate-400 text-base sm:text-lg leading-relaxed">
-                    Each add-on can be requested standalone or combined with a package, matched to your apartment's technical setup.
-                </p>
-            </div>
-
-            <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 list-none p-0 m-0">
-                <!-- Add-on 1 -->
-                <li class="feature-card border border-slate-800 flex flex-col justify-between">
+            <!-- DISCOUNTS: MULTI-APARTMENT + REFERRAL CASHBACK -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-8">
+                <!-- Multi-apartment tiered discount -->
+                <div class="p-6 rounded-2xl bg-emerald-950/20 border border-emerald-500/35 flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center justify-between gap-3 mb-4">
-                            <div class="feature-icon w-fit text-sky-400">
-                                <i data-lucide="key-round" class="w-6 h-6"></i>
+                        <div class="flex items-center gap-2.5 mb-3">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+                                <i data-lucide="building-2" class="w-5 h-5"></i>
                             </div>
-                            <span class="px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-xs font-extrabold text-sky-300 tabular-nums">
-                                + from 60,000 HUF
-                            </span>
+                            <h3 class="text-lg font-display font-extrabold text-white">Multi-apartment ApartmanŐr discount</h3>
                         </div>
-                        <p class="text-xl font-display font-bold text-white mb-2">Keyless guest entry</p>
-                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
-                            Compatible smart locks and PIN-code access so guest check-ins and check-outs can be handled more flexibly.
+                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                            When equipping multiple units together with the <strong class="text-white">ApartmanŐr</strong> package, the estimator automatically deducts:
                         </p>
                     </div>
-                    <button type="button" onclick="selectAddonForInquiry('opt-lock', 'Keyless guest entry')" class="inline-flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wider text-sky-400 hover:text-sky-300 transition-colors cursor-pointer">
-                        Request a quote <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                    </button>
-                </li>
+                    <div class="grid grid-cols-3 gap-2 text-center">
+                        <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
+                            <div class="text-xs text-slate-400 font-semibold">2 apartments</div>
+                            <div class="text-sm sm:text-base font-display font-black text-emerald-400 tabular-nums">-20,000 HUF</div>
+                        </div>
+                        <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
+                            <div class="text-xs text-slate-400 font-semibold">3 apartments</div>
+                            <div class="text-sm sm:text-base font-display font-black text-emerald-400 tabular-nums">-40,000 HUF</div>
+                        </div>
+                        <div class="bg-slate-950/70 border border-emerald-500/35 rounded-xl p-2.5">
+                            <div class="text-xs text-slate-300 font-semibold">4+ apartments</div>
+                            <div class="text-sm sm:text-base font-display font-black text-emerald-300 tabular-nums">-60,000 HUF</div>
+                        </div>
+                    </div>
+                </div>
 
-                <!-- Add-on 2 -->
-                <li class="feature-card border border-slate-800 flex flex-col justify-between">
+                <!-- Referral cashback -->
+                <div class="p-6 rounded-2xl bg-sky-950/20 border border-sky-500/35 flex flex-col justify-between">
                     <div>
-                        <div class="feature-icon w-fit text-sky-400 mb-4">
-                            <i data-lucide="droplet" class="w-6 h-6"></i>
+                        <div class="flex items-center gap-2.5 mb-3">
+                            <div class="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 shrink-0">
+                                <i data-lucide="gift" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="text-lg font-display font-extrabold text-white">Referral cashback (10,000 – 25,000 HUF)</h3>
                         </div>
-                        <p class="text-xl font-display font-bold text-white mb-2">WaterGuard Plus</p>
-                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
-                            Leak detection near bathrooms and appliances, plus optional automatic shut-off on compatible main water valves.
+                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                            Refer a fellow host! Once their installation is completed, you earn a cashback reward depending on the package:
                         </p>
                     </div>
-                    <button type="button" onclick="selectAddonForInquiry('opt-leak', 'WaterGuard Plus')" class="inline-flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wider text-sky-400 hover:text-sky-300 transition-colors cursor-pointer">
-                        Request a quote <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                    </button>
-                </li>
-
-                <!-- Add-on 3 -->
-                <li class="feature-card border border-slate-800 flex flex-col justify-between">
-                    <div>
-                        <div class="feature-icon w-fit text-sky-400 mb-4">
-                            <i data-lucide="thermometer" class="w-6 h-6"></i>
+                    <div class="grid grid-cols-3 gap-2 text-center">
+                        <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
+                            <div class="text-xs text-slate-400 font-semibold">CsendŐr</div>
+                            <div class="text-sm sm:text-base font-display font-black text-sky-400 tabular-nums">+10,000 HUF</div>
                         </div>
-                        <p class="text-xl font-display font-bold text-white mb-2">Heating management</p>
-                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
-                            Temperature regulation and energy-saving setback modes for vacant days, aligned with upcoming guest arrivals.
-                        </p>
-                    </div>
-                    <button type="button" onclick="selectAddonForInquiry('opt-heating', 'Heating management')" class="inline-flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wider text-sky-400 hover:text-sky-300 transition-colors cursor-pointer">
-                        Request a quote <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                    </button>
-                </li>
-
-                <!-- Add-on 4 -->
-                <li class="feature-card border border-slate-800 flex flex-col justify-between">
-                    <div>
-                        <div class="feature-icon w-fit text-sky-400 mb-4">
-                            <i data-lucide="calendar-sync" class="w-6 h-6"></i>
+                        <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
+                            <div class="text-xs text-slate-400 font-semibold">KlímaŐr</div>
+                            <div class="text-sm sm:text-base font-display font-black text-sky-400 tabular-nums">+15,000 HUF</div>
                         </div>
-                        <p class="text-xl font-display font-bold text-white mb-2">Booking calendar sync</p>
-                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
-                            Automations driven by supported calendar and booking feeds, timed around check-in and check-out windows.
-                        </p>
-                    </div>
-                    <button type="button" onclick="selectAddonForInquiry('opt-calendar', 'Booking calendar sync')" class="inline-flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wider text-sky-400 hover:text-sky-300 transition-colors cursor-pointer">
-                        Request a quote <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                    </button>
-                </li>
-
-                <!-- Add-on 5 -->
-                <li class="feature-card border border-slate-800 flex flex-col justify-between md:col-span-2 lg:col-span-2">
-                    <div>
-                        <div class="feature-icon w-fit text-sky-400 mb-4">
-                            <i data-lucide="smartphone" class="w-6 h-6"></i>
+                        <div class="bg-slate-950/70 border border-sky-500/35 rounded-xl p-2.5">
+                            <div class="text-xs text-slate-300 font-semibold">ApartmanŐr</div>
+                            <div class="text-sm sm:text-base font-display font-black text-sky-300 tabular-nums">+25,000 HUF</div>
                         </div>
-                        <p class="text-xl font-display font-bold text-white mb-2">Remote monitoring</p>
-                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6 max-w-2xl">
-                            Status checks and alerts in one clear interface, giving you an accurate overview of your apartment's key technical systems from anywhere.
-                        </p>
                     </div>
-                    <button type="button" onclick="selectAddonForInquiry('opt-other', 'Remote monitoring')" class="inline-flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wider text-sky-400 hover:text-sky-300 transition-colors cursor-pointer w-fit">
-                        Request a quote <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                    </button>
-                </li>
-            </ul>
-        </section>
-
-        <!-- Section Divider -->
-        <div class="flex items-center gap-4 mb-20 md:mb-28 opacity-50 scroll-reveal">
-            <div class="h-px flex-1 bg-slate-800"></div>
-            <div class="w-2 h-2 rounded-full bg-sky-500 shadow-[0_0_15px_rgba(56,189,248,0.8)]"></div>
-            <div class="h-px w-12 bg-slate-800"></div>
-        </div>
-
-        <!-- HOW IT WORKS IN PRACTICE (ILLUSTRATIVE EXAMPLE) -->
-        <section id="in-practice" class="mb-24 md:mb-32 scroll-reveal">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="inline-flex px-3.5 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-xs sm:text-sm uppercase font-extrabold text-sky-400 tracking-widest mb-4">
-                    Practical workflow · Illustration
-                </span>
-                <h2 class="text-3xl sm:text-4xl font-display font-black text-white leading-tight mb-4">
-                    How it works in practice
-                </h2>
-                <p class="text-slate-400 text-base sm:text-lg leading-relaxed">
-                    A quick walkthrough of a typical guest stay showing how your chosen modules can work together in day-to-day rental operation.
-                </p>
+                </div>
             </div>
 
-            <ol class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 list-none p-0 m-0">
-                <!-- Example 1 -->
-                <li class="bg-slate-900/55 border border-slate-800 hover:border-sky-500/40 rounded-2xl p-5 flex flex-col justify-between transition-colors">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-4">
-                            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 font-display font-black text-sm">1</span>
-                            <i data-lucide="key-round" class="w-5 h-5 text-sky-400"></i>
-                        </div>
-                        <p class="text-base sm:text-lg font-display font-bold text-white mb-2">Guest arrives.</p>
-                        <p class="text-sm text-slate-300 leading-relaxed">
-                            With the right modules selected, the apartment greets your guest with pre-set comfort temperatures and an optional unique entry PIN.
-                        </p>
-                    </div>
-                </li>
-
-                <!-- Example 2 -->
-                <li class="bg-slate-900/55 border border-slate-800 hover:border-sky-500/40 rounded-2xl p-5 flex flex-col justify-between transition-colors">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-4">
-                            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 font-display font-black text-sm">2</span>
-                            <i data-lucide="wind" class="w-5 h-5 text-sky-400"></i>
-                        </div>
-                        <p class="text-base sm:text-lg font-display font-bold text-white mb-2">AC pauses when a window opens.</p>
-                        <p class="text-sm text-slate-300 leading-relaxed">
-                            If the contact sensor detects an open window or balcony door for a set delay, the compatible AC controller pauses cooling.
-                        </p>
-                    </div>
-                </li>
-
-                <!-- Example 3 -->
-                <li class="bg-slate-900/55 border border-slate-800 hover:border-amber-500/40 rounded-2xl p-5 flex flex-col justify-between transition-colors">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-4">
-                            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 font-display font-black text-sm">3</span>
-                            <i data-lucide="volume-2" class="w-5 h-5 text-amber-400"></i>
-                        </div>
-                        <p class="text-base sm:text-lg font-display font-bold text-white mb-2">Host receives an alert on sustained high noise.</p>
-                        <p class="text-sm text-slate-300 leading-relaxed">
-                            Brief noise spikes don't trigger false alarms—only sustained threshold breaches notify you (with zero audio recording).
-                        </p>
-                    </div>
-                </li>
-
-                <!-- Example 4 -->
-                <li class="bg-slate-900/55 border border-slate-800 hover:border-rose-500/40 rounded-2xl p-5 flex flex-col justify-between transition-colors">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-4">
-                            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-400 font-display font-black text-sm">4</span>
-                            <i data-lucide="droplet" class="w-5 h-5 text-rose-400"></i>
-                        </div>
-                        <p class="text-base sm:text-lg font-display font-bold text-white mb-2">Alert triggers on water leak detection.</p>
-                        <p class="text-sm text-slate-300 leading-relaxed">
-                            Leak sensors placed near bathrooms or appliances alert you immediately upon moisture detection and can pair with optional valve shut-off.
-                        </p>
-                    </div>
-                </li>
-
-                <!-- Example 5 -->
-                <li class="bg-slate-900/55 border border-emerald-500/35 rounded-2xl p-5 flex flex-col justify-between transition-colors">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-4">
-                            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-display font-black text-sm">5</span>
-                            <i data-lucide="leaf" class="w-5 h-5 text-emerald-400"></i>
-                        </div>
-                        <p class="text-base sm:text-lg font-display font-bold text-white mb-2">Eco mode activates after checkout.</p>
-                        <p class="text-sm text-slate-300 leading-relaxed">
-                            Once guests depart or the unit sits empty, climate and heating settings automatically shift to an energy-saving idle profile.
-                        </p>
-                    </div>
-                </li>
-            </ol>
-
-            <div class="mt-6 p-4 sm:p-5 rounded-2xl bg-slate-900/50 border border-slate-800/90 flex items-start gap-3 max-w-4xl mx-auto">
-                <i data-lucide="info" class="w-5 h-5 text-sky-400 shrink-0 mt-0.5"></i>
+            <!-- Concise Non-fixed Pricing Note -->
+            <div class="mt-6 p-4 sm:p-5 rounded-2xl bg-slate-900/55 border border-slate-800/90 flex items-start gap-3">
+                <i data-lucide="shield-check" class="w-5 h-5 text-sky-400 shrink-0 mt-0.5"></i>
                 <p class="text-sm text-slate-300 leading-relaxed">
-                    <span class="font-bold text-white">Illustrative example:</span> The workflow above shows one possible combination of modules. Not every feature is automatically available in every installation—each system depends on the components you choose and on-site equipment compatibility.
-                </p>
-            </div>
-        </section>
-
-        <!-- SYSTEM DEMO (INTERACTIVE SIMULATED INTERFACE) -->
-        <section id="system-demo" class="mb-24 md:mb-32 scroll-reveal">
-            <div class="text-center max-w-2xl mx-auto mb-10">
-                <span class="inline-flex px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-xs sm:text-sm uppercase font-extrabold text-amber-300 tracking-widest mb-4">
-                    Demo view · Simulated interface
-                </span>
-                <h2 class="text-3xl sm:text-4xl font-display font-black text-white leading-tight mb-4">
-                    System demo – how apartment statuses appear
-                </h2>
-                <p class="text-slate-400 text-base sm:text-lg leading-relaxed">
-                    Try the interactive demo below to see how key apartment sensors respond across different hosting scenarios.
-                </p>
-            </div>
-
-            <div class="bg-slate-900/50 border border-slate-800 rounded-3xl sm:rounded-[2.5rem] p-5 sm:p-8 md:p-10 backdrop-blur-xl shadow-2xl relative overflow-hidden">
-                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-amber-400/70 to-transparent opacity-60"></div>
-
-                <!-- Demo Top Bar & Explicit Disclaimer -->
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-800/90">
-                    <div class="space-y-1.5">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-amber-500/10 border border-amber-500/35 text-xs font-extrabold uppercase tracking-wider text-amber-300">
-                            <i data-lucide="monitor" class="w-3.5 h-3.5"></i>
-                            Demo example (not real client data and not live status)
-                        </div>
-                        <p class="text-sm text-slate-400">
-                            Sample unit: <span class="text-slate-200 font-semibold">Downtown Sample Apartment (simulation)</span>
-                        </p>
-                    </div>
-
-                    <!-- Scenario Switcher -->
-                    <div class="flex flex-wrap gap-2" role="group" aria-label="Select demo scenario">
-                        <button type="button" onclick="setDemoScenario('arrival')" data-demo-btn="arrival" class="demo-scenario-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer bg-sky-500 text-slate-950 border-sky-400">
-                            1. Guest arrived
-                        </button>
-                        <button type="button" onclick="setDemoScenario('window')" data-demo-btn="window" class="demo-scenario-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-700">
-                            2. Window open
-                        </button>
-                        <button type="button" onclick="setDemoScenario('noise')" data-demo-btn="noise" class="demo-scenario-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-700">
-                            3. High noise
-                        </button>
-                        <button type="button" onclick="setDemoScenario('leak')" data-demo-btn="leak" class="demo-scenario-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-700">
-                            4. Water leak
-                        </button>
-                        <button type="button" onclick="setDemoScenario('eco')" data-demo-btn="eco" class="demo-scenario-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-700">
-                            5. Eco mode
-                        </button>
-                    </div>
-                </div>
-
-                <!-- 4 Core Status Tiles -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-                    <!-- 1. AC status -->
-                    <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
-                        <div class="flex items-center justify-between gap-2 mb-4">
-                            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">AC status</span>
-                            <i data-lucide="snowflake" class="w-5 h-5 text-sky-400"></i>
-                        </div>
-                        <div>
-                            <div id="demo-ac-value" class="text-xl sm:text-2xl font-display font-black text-white tabular-nums mb-2">Cooling · 22 °C</div>
-                            <span id="demo-ac-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sky-500/15 border border-sky-500/30 text-xs font-bold text-sky-300">
-                                Active comfort mode
-                            </span>
-                        </div>
-                    </div>
-
-                    <!-- 2. Window status -->
-                    <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
-                        <div class="flex items-center justify-between gap-2 mb-4">
-                            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Window status</span>
-                            <i data-lucide="door-open" class="w-5 h-5 text-emerald-400"></i>
-                        </div>
-                        <div>
-                            <div id="demo-window-value" class="text-xl sm:text-2xl font-display font-black text-white tabular-nums mb-2">Closed</div>
-                            <span id="demo-window-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-xs font-bold text-emerald-300">
-                                Openings secured
-                            </span>
-                        </div>
-                    </div>
-
-                    <!-- 3. Noise level -->
-                    <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
-                        <div class="flex items-center justify-between gap-2 mb-4">
-                            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Noise level</span>
-                            <i data-lucide="volume-2" class="w-5 h-5 text-emerald-400"></i>
-                        </div>
-                        <div>
-                            <div id="demo-noise-value" class="text-xl sm:text-2xl font-display font-black text-white tabular-nums mb-2">44 dB</div>
-                            <span id="demo-noise-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-xs font-bold text-emerald-300">
-                                Normal range (below threshold)
-                            </span>
-                        </div>
-                    </div>
-
-                    <!-- 4. Water sensor status -->
-                    <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
-                        <div class="flex items-center justify-between gap-2 mb-4">
-                            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Water sensor</span>
-                            <i data-lucide="droplet" class="w-5 h-5 text-emerald-400"></i>
-                        </div>
-                        <div>
-                            <div id="demo-water-value" class="text-xl sm:text-2xl font-display font-black text-white tabular-nums mb-2">Dry</div>
-                            <span id="demo-water-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-xs font-bold text-emerald-300">
-                                No leak detected
-                            </span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Scenario Explanation & Footer Disclaimer -->
-                <div class="bg-slate-950/65 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                    <div class="flex items-start gap-3">
-                        <i data-lucide="bell-ring" class="w-5 h-5 text-sky-400 shrink-0 mt-0.5"></i>
-                        <p id="demo-event-summary" class="text-sm text-slate-200 leading-relaxed">
-                            <span class="font-bold text-white">Demo event:</span> The guest has arrived, windows are closed, the AC is running at 22 °C comfort mode, and both noise levels and water sensors are normal.
-                        </p>
-                    </div>
-                    <a href="#estimator" class="inline-flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wider text-sky-400 hover:text-sky-300 whitespace-nowrap shrink-0">
-                        Configure your modules <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                    </a>
-                </div>
-                <p class="mt-4 text-xs text-slate-400 text-center">
-                    Note: The view above is a simulated demonstration illustrating system logic—it does not display real customer data or live sensor readings.
+                    <span class="font-bold text-white">Not fixed rates:</span> Listed amounts are starting guide prices. Your exact final investment depends on property layout, AC compatibility, and technical site conditions – I always provide a clear, itemized quote after assessment.
                 </p>
             </div>
         </section>
 
         <!-- Section Divider -->
-        <div class="flex items-center gap-4 mb-20 md:mb-28 opacity-50 scroll-reveal">
-            <div class="h-px flex-1 bg-slate-800"></div>
-            <div class="w-2 h-2 rounded-full bg-sky-500 shadow-[0_0_15px_rgba(56,189,248,0.8)]"></div>
-            <div class="h-px w-12 bg-slate-800"></div>
-        </div>
-
-        <!-- PROCESS -->
-        <section id="process" class="mb-24 md:mb-32 scroll-reveal">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="inline-flex px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-xs sm:text-sm uppercase font-extrabold text-emerald-400 tracking-widest mb-4">
-                    Step by step
-                </span>
-                <h2 class="text-3xl sm:text-4xl font-display font-black text-white leading-tight mb-4">
-                    How does host automation work?
-                </h2>
-                <p class="text-slate-400 text-base sm:text-lg leading-relaxed">
-                    A straightforward process from the first conversation to handing over your working system.
-                </p>
-            </div>
-
-            <ol class="grid grid-cols-1 md:grid-cols-5 gap-4 list-none p-0 m-0">
-                <!-- Step 1 -->
-                <li class="bg-slate-900/50 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
-                    <div>
-                        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 font-display font-black text-base mb-4">1</span>
-                        <p class="text-lg font-display font-bold text-white mb-2">Initial contact</p>
-                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-                            I learn about your property setup and hosting needs.
-                        </p>
-                    </div>
-                </li>
-
-                <!-- Step 2 -->
-                <li class="bg-slate-900/50 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
-                    <div>
-                        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 font-display font-black text-base mb-4">2</span>
-                        <p class="text-lg font-display font-bold text-white mb-2">Assessment</p>
-                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-                            I check your existing appliances and device compatibility.
-                        </p>
-                    </div>
-                </li>
-
-                <!-- Step 3 -->
-                <li class="bg-slate-900/50 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
-                    <div>
-                        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 font-display font-black text-base mb-4">3</span>
-                        <p class="text-lg font-display font-bold text-white mb-2">Custom quote</p>
-                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-                            I itemize the exact hardware and installation cost upfront.
-                        </p>
-                    </div>
-                </li>
-
-                <!-- Step 4 -->
-                <li class="bg-slate-900/50 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
-                    <div>
-                        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 font-display font-black text-base mb-4">4</span>
-                        <p class="text-lg font-display font-bold text-white mb-2">Installation & setup</p>
-                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-                            I install, configure, and thoroughly test the automations.
-                        </p>
-                    </div>
-                </li>
-
-                <!-- Step 5 -->
-                <li class="bg-slate-900/50 border border-emerald-500/30 rounded-2xl p-5 flex flex-col justify-between">
-                    <div>
-                        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-display font-black text-base mb-4">5</span>
-                        <p class="text-lg font-display font-bold text-white mb-2">Handover & support</p>
-                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-                            I walk you through daily use and stay available when needed.
-                        </p>
-                    </div>
-                </li>
-            </ol>
-        </section>
-
-        <!-- ABOUT -->
-        <section id="about" class="mb-24 md:mb-32 scroll-reveal">
-            <h2 class="section-title">
-                <i data-lucide="user" class="w-9 h-9 text-sky-400 shrink-0"></i>
-                Personal support: smarter short-term rentals, less daily coordination
-            </h2>
-            
-            <div class="flex flex-col md:flex-row items-center md:items-start gap-8 md:gap-12 w-full bg-slate-900/45 border border-slate-800 rounded-[2.5rem] p-6 sm:p-10 backdrop-blur-xl shadow-2xl relative overflow-hidden">
-                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-sky-400 to-transparent opacity-30"></div>
-                
-                <div class="flex-shrink-0 w-[200px] sm:w-[230px] aspect-[3/4]">
-                    <img src="profil.jpg" alt="Levente Nagy – founder of HelyiOkos" loading="lazy" class="w-full h-full object-cover rounded-2xl border-2 border-sky-500/20 shadow-lg">
-                </div>
-
-                <div class="flex-1 text-left space-y-4">
-                    <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/20 text-xs sm:text-sm font-bold text-sky-400 uppercase tracking-wider">
-                        <i data-lucide="wrench" class="w-4 h-4 shrink-0"></i> Systems & Application Operations Technician
-                    </div>
-                    <p class="text-slate-100 text-lg sm:text-xl leading-relaxed font-semibold">
-                        I'm Levente Nagy, a systems and application operations technician and the founder of HelyiOkos.
-                    </p>
-                    <p class="text-slate-300 text-base leading-relaxed">
-                        My goal is to make host automation practical rather than complicated or overpriced—helping build smarter short-term rentals with less unnecessary utility waste and smoother daily coordination.
-                    </p>
-                    <p class="text-slate-300 text-base leading-relaxed">
-                        Every apartment is different, so I don't push rigid one-size-fits-all bundles. First, I learn what challenges you face at your property, and then I put together a setup that fits it properly.
-                    </p>
-                    <p class="text-slate-200 text-base leading-relaxed font-medium">
-                        From installation and configuration through handover, I handle your project personally.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Section Divider -->
-        <div class="flex items-center gap-4 mb-20 md:mb-28 opacity-50 scroll-reveal">
+        <div class="flex items-center gap-4 mb-16 md:mb-20 opacity-50 scroll-reveal">
             <div class="h-px flex-1 bg-slate-800"></div>
             <div class="w-2 h-2 rounded-full bg-sky-500 shadow-[0_0_15px_rgba(56,189,248,0.8)]"></div>
             <div class="h-px w-12 bg-slate-800"></div>
@@ -1282,13 +868,16 @@
                                     <input type="number" id="cfg-apartments" min="1" max="100" value="1" oninput="updateConfiguratorSummary()" class="w-full text-center py-3 bg-slate-950 border border-slate-800 rounded-xl text-base font-bold text-white focus:outline-none focus:border-sky-500/50">
                                     <button type="button" onclick="changeCfgApartmentCount(1)" class="w-12 h-12 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-700 text-white text-lg font-bold flex items-center justify-center transition-colors cursor-pointer select-none" aria-label="Increase number of apartments">+</button>
                                 </div>
+                                <p class="text-xs text-emerald-400/90 font-semibold mt-1.5">
+                                    With ApartmanŐr: 2 units -20k HUF · 3 units -40k HUF · 4+ units -60k HUF
+                                </p>
                             </div>
 
                             <div>
                                 <label for="cfg-city" class="block text-sm uppercase tracking-wider text-sky-400 font-bold mb-2">
                                     3. Property location (city / district)
                                 </label>
-                                <input type="text" id="cfg-city" oninput="updateConfiguratorSummary()" placeholder="E.g. Budapest District VII or Szentendre" class="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-base text-white placeholder-slate-500 focus:outline-none focus:border-sky-500/50">
+                                <input type="text" id="cfg-city" oninput="updateConfiguratorSummary()" placeholder="E.g. Budapest District VII, Szentendre or Esztergom" class="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-base text-white placeholder-slate-500 focus:outline-none focus:border-sky-500/50">
                             </div>
                         </div>
 
@@ -1321,12 +910,21 @@
                             </div>
                         </div>
 
-                        <!-- Step 6: Custom note -->
-                        <div>
-                            <label for="cfg-note" class="block text-sm uppercase tracking-wider text-sky-400 font-bold mb-2">
-                                6. Additional notes (optional)
-                            </label>
-                            <textarea id="cfg-note" rows="3" oninput="updateConfiguratorSummary()" placeholder="Briefly describe your main challenge or what you would like to automate..." class="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-base text-white placeholder-slate-500 focus:outline-none focus:border-sky-500/50 resize-none"></textarea>
+                        <!-- Step 6 & 7: Referral & Custom note -->
+                        <div class="space-y-4">
+                            <div>
+                                <label for="cfg-referral" class="block text-sm uppercase tracking-wider text-sky-400 font-bold mb-2">
+                                    6. Referrer name or code (optional – for 10k–25k HUF cashback)
+                                </label>
+                                <input type="text" id="cfg-referral" oninput="updateConfiguratorSummary()" placeholder="If another host referred you, enter their name" class="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-base text-white placeholder-slate-500 focus:outline-none focus:border-sky-500/50">
+                            </div>
+
+                            <div>
+                                <label for="cfg-note" class="block text-sm uppercase tracking-wider text-sky-400 font-bold mb-2">
+                                    7. Additional notes (optional)
+                                </label>
+                                <textarea id="cfg-note" rows="3" oninput="updateConfiguratorSummary()" placeholder="Briefly describe your main challenge or what you would like to automate..." class="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-base text-white placeholder-slate-500 focus:outline-none focus:border-sky-500/50 resize-none"></textarea>
+                            </div>
                         </div>
                     </div>
 
@@ -1359,6 +957,10 @@
                                     <span class="text-slate-400">Existing devices:</span>
                                     <span id="sum-existing" class="font-bold text-white text-right">No, none yet</span>
                                 </div>
+                                <div id="sum-referral-row" class="hidden flex justify-between gap-3">
+                                    <span class="text-slate-400">Referred by:</span>
+                                    <span id="sum-referral" class="font-bold text-sky-300 text-right"></span>
+                                </div>
                                 <div class="h-px bg-slate-800/80"></div>
                                 <div id="sum-package-row" class="hidden flex justify-between gap-3">
                                     <span id="sum-package-name" class="text-slate-400">Base package:</span>
@@ -1367,6 +969,10 @@
                                 <div id="sum-lock-row" class="hidden flex justify-between gap-3">
                                     <span class="text-slate-400">Smart lock add-on:</span>
                                     <span id="sum-lock-price" class="font-bold text-sky-400 text-right tabular-nums">+ from 60,000 HUF</span>
+                                </div>
+                                <div id="sum-discount-row" class="hidden flex justify-between gap-3">
+                                    <span id="sum-discount-label" class="text-emerald-300 font-semibold">Multi-apartment discount:</span>
+                                    <span id="sum-discount-price" class="font-bold text-emerald-400 text-right tabular-nums">- 0 HUF</span>
                                 </div>
                                 <div class="flex items-baseline justify-between gap-3 pt-1">
                                     <span class="text-slate-200 font-bold">Est. starting price:</span>
@@ -1444,145 +1050,8 @@
             </div>
         </section>
 
-        <!-- FAQ SECTION -->
-        <section id="faq" class="mb-24 md:mb-32 scroll-reveal">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="inline-flex px-3.5 py-1 rounded-full bg-slate-900 border border-slate-700 text-xs sm:text-sm uppercase font-extrabold text-sky-400 tracking-widest mb-4">
-                    Frequently asked questions
-                </span>
-                <h2 class="text-3xl sm:text-4xl font-display font-black text-white leading-tight mb-4">
-                    Frequently asked questions
-                </h2>
-                <p class="text-slate-400 text-base sm:text-lg leading-relaxed">
-                    Honest answers regarding compatibility, reliability, privacy, and ongoing costs.
-                </p>
-            </div>
-
-            <div class="space-y-3 max-w-3xl mx-auto">
-                <!-- FAQ 1 -->
-                <div class="faq-item bg-slate-900/50 border border-slate-800 rounded-2xl overflow-hidden" data-open="false">
-                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-900/80 transition-colors" aria-expanded="false">
-                        <span class="text-base sm:text-lg font-bold text-white">Does the system keep working if the internet goes down?</span>
-                        <i data-lucide="chevron-down" class="w-5 h-5 text-sky-400 shrink-0 transition-transform duration-300 faq-chevron"></i>
-                    </button>
-                    <div class="faq-answer">
-                        <div class="faq-answer-inner">
-                            <p class="px-6 pb-5 text-sm sm:text-base text-slate-300 leading-relaxed border-t border-slate-800/60 pt-4">
-                                When a local controller hub is used, core on-premise automations (such as rules between a window sensor and a locally controlled device) can continue running without internet access, provided the selected hardware supports local communication. Remote access, mobile push alerts, and cloud calendar syncing, however, require an active internet connection.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- FAQ 2 -->
-                <div class="faq-item bg-slate-900/50 border border-slate-800 rounded-2xl overflow-hidden" data-open="false">
-                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-900/80 transition-colors" aria-expanded="false">
-                        <span class="text-base sm:text-lg font-bold text-white">Is it compatible with every air conditioner?</span>
-                        <i data-lucide="chevron-down" class="w-5 h-5 text-sky-400 shrink-0 transition-transform duration-300 faq-chevron"></i>
-                    </button>
-                    <div class="faq-answer">
-                        <div class="faq-answer-inner">
-                            <p class="px-6 pb-5 text-sm sm:text-base text-slate-300 leading-relaxed border-t border-slate-800/60 pt-4">
-                                Not every air conditioning unit is controlled in the same way. Compatibility depends on the brand, model, and control interface (such as a built-in Wi-Fi module, infrared control, or wired dry contact). During the assessment, I inspect your unit and only recommend a method that works reliably with your model.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- FAQ 3 -->
-                <div class="faq-item bg-slate-900/50 border border-slate-800 rounded-2xl overflow-hidden" data-open="false">
-                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-900/80 transition-colors" aria-expanded="false">
-                        <span class="text-base sm:text-lg font-bold text-white">Does the noise monitor record conversations?</span>
-                        <i data-lucide="chevron-down" class="w-5 h-5 text-sky-400 shrink-0 transition-transform duration-300 faq-chevron"></i>
-                    </button>
-                    <div class="faq-answer">
-                        <div class="faq-answer-inner">
-                            <p class="px-6 pb-5 text-sm sm:text-base text-slate-300 leading-relaxed border-t border-slate-800/60 pt-4">
-                                No. The noise monitor measures decibel levels only and does not record speech or store audio files. Guests must always be informed about the sensor's presence, and placement must follow booking platform policies and applicable privacy regulations.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- FAQ 4 -->
-                <div class="faq-item bg-slate-900/50 border border-slate-800 rounded-2xl overflow-hidden" data-open="false">
-                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-900/80 transition-colors" aria-expanded="false">
-                        <span class="text-base sm:text-lg font-bold text-white">Is a Home Assistant hub mandatory?</span>
-                        <i data-lucide="chevron-down" class="w-5 h-5 text-sky-400 shrink-0 transition-transform duration-300 faq-chevron"></i>
-                    </button>
-                    <div class="faq-answer">
-                        <div class="faq-answer-inner">
-                            <p class="px-6 pb-5 text-sm sm:text-base text-slate-300 leading-relaxed border-t border-slate-800/60 pt-4">
-                                Not in every case. If you only need a single standalone feature (such as one smart lock or an individual sensor), it can operate without a central hub. If you want multiple devices and automations working together cleanly, a Home Assistant hub provides the clearest and most flexible setup.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- FAQ 5 -->
-                <div class="faq-item bg-slate-900/50 border border-slate-800 rounded-2xl overflow-hidden" data-open="false">
-                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-900/80 transition-colors" aria-expanded="false">
-                        <span class="text-base sm:text-lg font-bold text-white">Are there monthly fees?</span>
-                        <i data-lucide="chevron-down" class="w-5 h-5 text-sky-400 shrink-0 transition-transform duration-300 faq-chevron"></i>
-                    </button>
-                    <div class="faq-answer">
-                        <div class="faq-answer-inner">
-                            <p class="px-6 pb-5 text-sm sm:text-base text-slate-300 leading-relaxed border-t border-slate-800/60 pt-4">
-                                HelyiOkos does not charge a mandatory monthly fee for installation or configuration. However, certain selected devices, manufacturer cloud services, or optional remote-access add-ons may involve third-party subscriptions—these are always disclosed clearly upfront in your custom quote.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- FAQ 6 -->
-                <div class="faq-item bg-slate-900/50 border border-slate-800 rounded-2xl overflow-hidden" data-open="false">
-                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-900/80 transition-colors" aria-expanded="false">
-                        <span class="text-base sm:text-lg font-bold text-white">What warranty covers the installed devices?</span>
-                        <i data-lucide="chevron-down" class="w-5 h-5 text-sky-400 shrink-0 transition-transform duration-300 faq-chevron"></i>
-                    </button>
-                    <div class="faq-answer">
-                        <div class="faq-answer-inner">
-                            <p class="px-6 pb-5 text-sm sm:text-base text-slate-300 leading-relaxed border-t border-slate-800/60 pt-4">
-                                Installed hardware is covered by statutory and manufacturer warranties. Installation workmanship and configured automations come with agreed support and troubleshooting terms, specified in writing in every custom quote.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- FAQ 7 -->
-                <div class="faq-item bg-slate-900/50 border border-slate-800 rounded-2xl overflow-hidden" data-open="false">
-                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-900/80 transition-colors" aria-expanded="false">
-                        <span class="text-base sm:text-lg font-bold text-white">Can the system be modified or expanded later?</span>
-                        <i data-lucide="chevron-down" class="w-5 h-5 text-sky-400 shrink-0 transition-transform duration-300 faq-chevron"></i>
-                    </button>
-                    <div class="faq-answer">
-                        <div class="faq-answer-inner">
-                            <p class="px-6 pb-5 text-sm sm:text-base text-slate-300 leading-relaxed border-t border-slate-800/60 pt-4">
-                                Yes. All setups are modular, so additional sensors, extra rooms, or adjusted automation rules can be added later based on your real-world hosting experience.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- FAQ 8 -->
-                <div class="faq-item bg-slate-900/50 border border-slate-800 rounded-2xl overflow-hidden" data-open="false">
-                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-900/80 transition-colors" aria-expanded="false">
-                        <span class="text-base sm:text-lg font-bold text-white">Can existing smart devices be integrated?</span>
-                        <i data-lucide="chevron-down" class="w-5 h-5 text-sky-400 shrink-0 transition-transform duration-300 faq-chevron"></i>
-                    </button>
-                    <div class="faq-answer">
-                        <div class="faq-answer-inner">
-                            <p class="px-6 pb-5 text-sm sm:text-base text-slate-300 leading-relaxed border-t border-slate-800/60 pt-4">
-                                In many cases yes, depending on the manufacturer, communication protocol, and available software integration. During the assessment I review your existing devices and give you clear feedback on what can be brought into the system.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <!-- BOOKING SECTION (CALENDLY) -->
-        <section id="booking" class="scroll-reveal mb-24 text-center">
+        <section id="booking" class="scroll-reveal mb-20 md:mb-24 text-center">
             <div class="mb-10 max-w-2xl mx-auto">
                 <span class="inline-flex px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-xs sm:text-sm uppercase font-extrabold text-emerald-400 tracking-widest mb-4">
                     Personal consultation
@@ -1629,11 +1098,11 @@
                         <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-5 space-y-3 text-sm sm:text-base text-slate-300">
                             <div class="flex items-start gap-3">
                                 <i data-lucide="user-check" class="w-5 h-5 text-sky-400 shrink-0 mt-0.5"></i>
-                                <span><strong class="text-white">Levente Nagy EV.</strong> – Founder & installer at HelyiOkos</span>
+                                <span><strong class="text-white">Levente Nagy EV.</strong> – Founder &amp; installer at HelyiOkos</span>
                             </div>
                             <div class="flex items-start gap-3">
                                 <i data-lucide="map-pin" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
-                                <span>Service area: Budapest, Szentendre, Danube Bend & Pest County</span>
+                                <span>Service area: Budapest, Szentendre, Danube Bend, Pest County &amp; Komárom-Esztergom County</span>
                             </div>
                             <div class="flex items-start gap-3">
                                 <i data-lucide="clock" class="w-5 h-5 text-sky-400 shrink-0 mt-0.5"></i>
@@ -1683,6 +1152,393 @@
                         </p>
                     </div>
 
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. MORE INFO / DETAILS (CLOSED BY DEFAULT COLLAPSIBLE DRAWER) -->
+        <section id="more-info" class="mb-16">
+            <div class="bg-slate-900/50 border border-slate-800 rounded-3xl p-6 sm:p-8 backdrop-blur-xl text-center">
+                <span class="inline-flex px-3 py-1 rounded-full bg-slate-950 border border-slate-800 text-xs uppercase font-bold text-slate-400 tracking-widest mb-3">
+                    Detailed guide · Optional
+                </span>
+                <h2 class="text-xl sm:text-2xl font-display font-black text-white mb-2">
+                    Want to read more about modules, practical workflows, and FAQs?
+                </h2>
+                <p class="text-sm sm:text-base text-slate-400 max-w-2xl mx-auto mb-6">
+                    To keep the main page quick to scan, I gathered the detailed explanations, add-on devices, installation steps, background bio, and frequently asked questions here.
+                </p>
+                <button type="button" id="toggle-details-btn" onclick="toggleDetailsDrawer()" aria-expanded="false" aria-controls="details-drawer" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-slate-950 hover:bg-slate-900 border border-sky-500/40 hover:border-sky-400 text-sky-400 font-extrabold text-sm uppercase tracking-wider rounded-xl transition-all cursor-pointer shadow-lg">
+                    <span id="toggle-details-label">Open detailed information</span>
+                    <i data-lucide="chevron-down" class="w-4 h-4 details-chevron"></i>
+                </button>
+            </div>
+
+            <div id="details-drawer" class="details-drawer" data-open="false">
+                <div class="details-drawer-inner">
+                    <div class="pt-12 space-y-20">
+
+                        <!-- A. CHALLENGES -->
+                        <section id="problems">
+                            <div class="text-center max-w-2xl mx-auto mb-10">
+                                <span class="inline-flex px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-xs sm:text-sm uppercase font-extrabold text-amber-400 tracking-widest mb-3">
+                                    Everyday hosting situations
+                                </span>
+                                <h3 class="text-2xl sm:text-3xl font-display font-black text-white leading-tight mb-3">
+                                    Familiar challenges in running a rental property?
+                                </h3>
+                                <p class="text-slate-400 text-base leading-relaxed">
+                                    Short-term rentals involve recurring energy waste and manual coordination issues that smart automation cleanly prevents.
+                                </p>
+                            </div>
+
+                            <ul class="grid grid-cols-1 md:grid-cols-2 gap-6 list-none p-0 m-0">
+                                <li class="feature-card border border-slate-800/90 flex items-start gap-4">
+                                    <div class="feature-icon text-sky-400 shrink-0"><i data-lucide="wind" class="w-6 h-6"></i></div>
+                                    <div>
+                                        <p class="text-lg font-display font-bold text-white mb-1.5">1. AC running unnecessarily</p>
+                                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">Guests leave windows open while the air conditioner continues cooling or heating.</p>
+                                    </div>
+                                </li>
+                                <li class="feature-card border border-slate-800/90 flex items-start gap-4">
+                                    <div class="feature-icon text-amber-400 shrink-0"><i data-lucide="volume-2" class="w-6 h-6"></i></div>
+                                    <div>
+                                        <p class="text-lg font-display font-bold text-white mb-1.5">2. Loud guests</p>
+                                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">An unauthorized apartment party can quickly spark neighbor disputes and complaints.</p>
+                                    </div>
+                                </li>
+                                <li class="feature-card border border-slate-800/90 flex items-start gap-4">
+                                    <div class="feature-icon text-rose-400 shrink-0"><i data-lucide="droplets" class="w-6 h-6"></i></div>
+                                    <div>
+                                        <p class="text-lg font-display font-bold text-white mb-1.5">3. Unexpected water leaks</p>
+                                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">A leaking pipe or appliance can cause serious water damage if discovered too late.</p>
+                                    </div>
+                                </li>
+                                <li class="feature-card border border-slate-800/90 flex items-start gap-4">
+                                    <div class="feature-icon text-emerald-400 shrink-0"><i data-lucide="key-round" class="w-6 h-6"></i></div>
+                                    <div>
+                                        <p class="text-lg font-display font-bold text-white mb-1.5">4. Key handovers and arrivals</p>
+                                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">Coordinating in-person key exchanges and late guest check-ins consumes valuable time.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </section>
+
+                        <!-- B. ADD-ON SERVICES -->
+                        <section id="addons">
+                            <div class="text-center max-w-2xl mx-auto mb-10">
+                                <span class="inline-flex px-3.5 py-1 rounded-full bg-slate-900 border border-slate-700 text-xs sm:text-sm uppercase font-extrabold text-sky-400 tracking-widest mb-3">
+                                    Modular expansion options
+                                </span>
+                                <h3 class="text-2xl sm:text-3xl font-display font-black text-white leading-tight mb-3">
+                                    Add-on services
+                                </h3>
+                                <p class="text-slate-400 text-base leading-relaxed">
+                                    Core modules can be added standalone or paired flexibly with your selected base system.
+                                </p>
+                            </div>
+
+                            <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 list-none p-0 m-0">
+                                <li class="feature-card border border-slate-800 flex flex-col justify-between">
+                                    <div>
+                                        <div class="flex items-center justify-between gap-3 mb-4">
+                                            <div class="feature-icon w-fit text-sky-400"><i data-lucide="key-round" class="w-6 h-6"></i></div>
+                                            <span class="px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-xs font-extrabold text-sky-300 tabular-nums">+ from 60,000 HUF</span>
+                                        </div>
+                                        <p class="text-xl font-display font-bold text-white mb-2">Keyless guest entry</p>
+                                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">Compatible smart locks and PIN-code access so check-ins and check-outs run smoothly without handovers.</p>
+                                    </div>
+                                    <button type="button" onclick="selectAddonForInquiry('opt-lock', 'Keyless guest entry')" class="inline-flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wider text-sky-400 hover:text-sky-300 transition-colors cursor-pointer">
+                                        Add to estimator <i data-lucide="arrow-up" class="w-4 h-4"></i>
+                                    </button>
+                                </li>
+
+                                <li class="feature-card border border-slate-800 flex flex-col justify-between">
+                                    <div>
+                                        <div class="feature-icon w-fit text-sky-400 mb-4"><i data-lucide="droplet" class="w-6 h-6"></i></div>
+                                        <p class="text-xl font-display font-bold text-white mb-2">WaterGuard Plus</p>
+                                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">Leak detection near bathrooms and appliances, optionally with motorized main valve shut-off.</p>
+                                    </div>
+                                    <button type="button" onclick="selectAddonForInquiry('opt-leak', 'WaterGuard Plus')" class="inline-flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wider text-sky-400 hover:text-sky-300 transition-colors cursor-pointer">
+                                        Add to estimator <i data-lucide="arrow-up" class="w-4 h-4"></i>
+                                    </button>
+                                </li>
+
+                                <li class="feature-card border border-slate-800 flex flex-col justify-between">
+                                    <div>
+                                        <div class="feature-icon w-fit text-sky-400 mb-4"><i data-lucide="thermometer" class="w-6 h-6"></i></div>
+                                        <p class="text-xl font-display font-bold text-white mb-2">Heating management</p>
+                                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">Temperature regulation and energy-saving setback modes for vacant days aligned with guest arrivals.</p>
+                                    </div>
+                                    <button type="button" onclick="selectAddonForInquiry('opt-heating', 'Heating management')" class="inline-flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wider text-sky-400 hover:text-sky-300 transition-colors cursor-pointer">
+                                        Add to estimator <i data-lucide="arrow-up" class="w-4 h-4"></i>
+                                    </button>
+                                </li>
+
+                                <li class="feature-card border border-slate-800 flex flex-col justify-between">
+                                    <div>
+                                        <div class="feature-icon w-fit text-sky-400 mb-4"><i data-lucide="calendar-sync" class="w-6 h-6"></i></div>
+                                        <p class="text-xl font-display font-bold text-white mb-2">Booking calendar sync</p>
+                                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">Automations linked to supported booking calendars, timed cleanly around check-in and check-out.</p>
+                                    </div>
+                                    <button type="button" onclick="selectAddonForInquiry('opt-calendar', 'Booking calendar sync')" class="inline-flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wider text-sky-400 hover:text-sky-300 transition-colors cursor-pointer">
+                                        Add to estimator <i data-lucide="arrow-up" class="w-4 h-4"></i>
+                                    </button>
+                                </li>
+
+                                <li class="feature-card border border-slate-800 flex flex-col justify-between md:col-span-2 lg:col-span-2">
+                                    <div>
+                                        <div class="feature-icon w-fit text-sky-400 mb-4"><i data-lucide="smartphone" class="w-6 h-6"></i></div>
+                                        <p class="text-xl font-display font-bold text-white mb-2">Remote monitoring</p>
+                                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6 max-w-2xl">Status checks and alerts in one clear dashboard, giving you accurate visibility into key property systems remotely.</p>
+                                    </div>
+                                    <button type="button" onclick="selectAddonForInquiry('opt-other', 'Remote monitoring')" class="inline-flex items-center gap-1.5 text-sm font-extrabold uppercase tracking-wider text-sky-400 hover:text-sky-300 transition-colors cursor-pointer w-fit">
+                                        Add to estimator <i data-lucide="arrow-up" class="w-4 h-4"></i>
+                                    </button>
+                                </li>
+                            </ul>
+                        </section>
+
+                        <!-- C. HOW IT WORKS IN PRACTICE -->
+                        <section id="in-practice">
+                            <div class="text-center max-w-2xl mx-auto mb-10">
+                                <span class="inline-flex px-3.5 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-xs sm:text-sm uppercase font-extrabold text-sky-400 tracking-widest mb-3">
+                                    Practical workflow · Illustration
+                                </span>
+                                <h3 class="text-2xl sm:text-3xl font-display font-black text-white leading-tight mb-3">
+                                    How it works in practice
+                                </h3>
+                                <p class="text-slate-400 text-base leading-relaxed">
+                                    Follow a typical guest stay step by step to see how your chosen modules cooperate.
+                                </p>
+                            </div>
+
+                            <ol class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 list-none p-0 m-0">
+                                <li class="bg-slate-900/55 border border-slate-800 rounded-2xl p-5">
+                                    <div class="flex items-center justify-between gap-2 mb-3">
+                                        <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 font-display font-black text-sm">1</span>
+                                        <i data-lucide="key-round" class="w-5 h-5 text-sky-400"></i>
+                                    </div>
+                                    <p class="text-base font-display font-bold text-white mb-1.5">Guest arrives.</p>
+                                    <p class="text-sm text-slate-300 leading-relaxed">Prepared comfort climate and an optional unique PIN code welcome guests automatically.</p>
+                                </li>
+                                <li class="bg-slate-900/55 border border-slate-800 rounded-2xl p-5">
+                                    <div class="flex items-center justify-between gap-2 mb-3">
+                                        <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 font-display font-black text-sm">2</span>
+                                        <i data-lucide="wind" class="w-5 h-5 text-sky-400"></i>
+                                    </div>
+                                    <p class="text-base font-display font-bold text-white mb-1.5">AC pauses on open window.</p>
+                                    <p class="text-sm text-slate-300 leading-relaxed">If a window or balcony door remains open, the AC controller pauses cooling.</p>
+                                </li>
+                                <li class="bg-slate-900/55 border border-slate-800 rounded-2xl p-5">
+                                    <div class="flex items-center justify-between gap-2 mb-3">
+                                        <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 font-display font-black text-sm">3</span>
+                                        <i data-lucide="volume-2" class="w-5 h-5 text-amber-400"></i>
+                                    </div>
+                                    <p class="text-base font-display font-bold text-white mb-1.5">Alert on high noise.</p>
+                                    <p class="text-sm text-slate-300 leading-relaxed">Sustained threshold breaches notify the host immediately (zero audio recording).</p>
+                                </li>
+                                <li class="bg-slate-900/55 border border-slate-800 rounded-2xl p-5">
+                                    <div class="flex items-center justify-between gap-2 mb-3">
+                                        <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-400 font-display font-black text-sm">4</span>
+                                        <i data-lucide="droplet" class="w-5 h-5 text-rose-400"></i>
+                                    </div>
+                                    <p class="text-base font-display font-bold text-white mb-1.5">Alert on water leak.</p>
+                                    <p class="text-sm text-slate-300 leading-relaxed">Moisture detection sends an instant warning and pairs with optional valve shut-off.</p>
+                                </li>
+                                <li class="bg-slate-900/55 border border-emerald-500/35 rounded-2xl p-5">
+                                    <div class="flex items-center justify-between gap-2 mb-3">
+                                        <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-display font-black text-sm">5</span>
+                                        <i data-lucide="leaf" class="w-5 h-5 text-emerald-400"></i>
+                                    </div>
+                                    <p class="text-base font-display font-bold text-white mb-1.5">Eco mode after checkout.</p>
+                                    <p class="text-sm text-slate-300 leading-relaxed">After departure, heating and cooling shift into an energy-saving idle schedule.</p>
+                                </li>
+                            </ol>
+
+                            <p class="mt-4 text-xs sm:text-sm text-slate-400 text-center max-w-3xl mx-auto">
+                                Illustrative example: not every feature is automatically available in every setup – capabilities depend on chosen modules and existing equipment compatibility.
+                            </p>
+                        </section>
+
+                        <!-- D. PROCESS -->
+                        <section id="process">
+                            <div class="text-center max-w-2xl mx-auto mb-10">
+                                <span class="inline-flex px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-xs sm:text-sm uppercase font-extrabold text-emerald-400 tracking-widest mb-3">
+                                    Step by step
+                                </span>
+                                <h3 class="text-2xl sm:text-3xl font-display font-black text-white leading-tight mb-3">
+                                    How does the installation work?
+                                </h3>
+                            </div>
+
+                            <ol class="grid grid-cols-1 md:grid-cols-5 gap-4 list-none p-0 m-0">
+                                <li class="bg-slate-900/50 border border-slate-800 rounded-2xl p-5">
+                                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 font-display font-black text-sm mb-3">1</span>
+                                    <p class="text-base font-display font-bold text-white mb-1.5">Initial contact</p>
+                                    <p class="text-sm text-slate-300 leading-relaxed">I learn about your property setup and hosting needs.</p>
+                                </li>
+                                <li class="bg-slate-900/50 border border-slate-800 rounded-2xl p-5">
+                                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 font-display font-black text-sm mb-3">2</span>
+                                    <p class="text-base font-display font-bold text-white mb-1.5">Assessment</p>
+                                    <p class="text-sm text-slate-300 leading-relaxed">I check your existing appliances and device compatibility.</p>
+                                </li>
+                                <li class="bg-slate-900/50 border border-slate-800 rounded-2xl p-5">
+                                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 font-display font-black text-sm mb-3">3</span>
+                                    <p class="text-base font-display font-bold text-white mb-1.5">Custom quote</p>
+                                    <p class="text-sm text-slate-300 leading-relaxed">I itemize hardware and installation costs clearly upfront.</p>
+                                </li>
+                                <li class="bg-slate-900/50 border border-slate-800 rounded-2xl p-5">
+                                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 font-display font-black text-sm mb-3">4</span>
+                                    <p class="text-base font-display font-bold text-white mb-1.5">Installation</p>
+                                    <p class="text-sm text-slate-300 leading-relaxed">I install, configure, and thoroughly test the automations.</p>
+                                </li>
+                                <li class="bg-slate-900/50 border border-emerald-500/30 rounded-2xl p-5">
+                                    <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-display font-black text-sm mb-3">5</span>
+                                    <p class="text-base font-display font-bold text-white mb-1.5">Handover &amp; support</p>
+                                    <p class="text-sm text-slate-300 leading-relaxed">I walk you through daily use and stay available later on.</p>
+                                </li>
+                            </ol>
+                        </section>
+
+                        <!-- E. ABOUT -->
+                        <section id="about">
+                            <h3 class="section-title">
+                                <i data-lucide="user" class="w-8 h-8 text-sky-400 shrink-0"></i>
+                                Personal support: Levente Nagy
+                            </h3>
+                            <div class="flex flex-col md:flex-row items-center md:items-start gap-8 w-full bg-slate-900/45 border border-slate-800 rounded-[2rem] p-6 sm:p-8 backdrop-blur-xl relative overflow-hidden">
+                                <div class="flex-shrink-0 w-[180px] sm:w-[210px] aspect-[3/4]">
+                                    <img src="profil.jpg" alt="Levente Nagy – founder of HelyiOkos" loading="lazy" class="w-full h-full object-cover rounded-2xl border-2 border-sky-500/20 shadow-lg">
+                                </div>
+                                <div class="flex-1 text-left space-y-3.5">
+                                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 text-xs font-bold text-sky-400 uppercase tracking-wider">
+                                        <i data-lucide="wrench" class="w-3.5 h-3.5 shrink-0"></i> Systems &amp; Application Operations Technician
+                                    </div>
+                                    <p class="text-slate-100 text-lg leading-relaxed font-semibold">
+                                        I'm Levente Nagy, the founder of HelyiOkos.
+                                    </p>
+                                    <p class="text-slate-300 text-base leading-relaxed">
+                                        My goal is to make host automation practical rather than overly complex or overpriced—reducing wasted utilities and simplifying day-to-day hosting tasks.
+                                    </p>
+                                    <p class="text-slate-200 text-base leading-relaxed font-medium">
+                                        From assessment and installation through ongoing support, I handle every project personally across Budapest, Pest County, and Komárom-Esztergom County.
+                                    </p>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- F. FAQ -->
+                        <section id="faq">
+                            <div class="text-center max-w-2xl mx-auto mb-10">
+                                <span class="inline-flex px-3.5 py-1 rounded-full bg-slate-900 border border-slate-700 text-xs sm:text-sm uppercase font-extrabold text-sky-400 tracking-widest mb-3">
+                                    Frequently asked questions
+                                </span>
+                                <h3 class="text-2xl sm:text-3xl font-display font-black text-white leading-tight">
+                                    Frequently asked questions
+                                </h3>
+                            </div>
+
+                            <div class="space-y-3 max-w-3xl mx-auto">
+                                <div class="faq-item bg-slate-900/50 border border-slate-800 rounded-2xl overflow-hidden" data-open="false">
+                                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-900/80 transition-colors" aria-expanded="false">
+                                        <span class="text-base sm:text-lg font-bold text-white">Does the system keep working if the internet goes down?</span>
+                                        <i data-lucide="chevron-down" class="w-5 h-5 text-sky-400 shrink-0 transition-transform duration-300 faq-chevron"></i>
+                                    </button>
+                                    <div class="faq-answer"><div class="faq-answer-inner">
+                                        <p class="px-6 pb-5 text-sm sm:text-base text-slate-300 leading-relaxed border-t border-slate-800/60 pt-4">
+                                            When a local controller hub is used, core on-premise automations can keep running without internet access if supported locally. Remote access and mobile push alerts require an active internet connection.
+                                        </p>
+                                    </div></div>
+                                </div>
+
+                                <div class="faq-item bg-slate-900/50 border border-slate-800 rounded-2xl overflow-hidden" data-open="false">
+                                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-900/80 transition-colors" aria-expanded="false">
+                                        <span class="text-base sm:text-lg font-bold text-white">Is it compatible with every air conditioner?</span>
+                                        <i data-lucide="chevron-down" class="w-5 h-5 text-sky-400 shrink-0 transition-transform duration-300 faq-chevron"></i>
+                                    </button>
+                                    <div class="faq-answer"><div class="faq-answer-inner">
+                                        <p class="px-6 pb-5 text-sm sm:text-base text-slate-300 leading-relaxed border-t border-slate-800/60 pt-4">
+                                            Compatibility depends on your AC brand and control interface (built-in Wi-Fi, IR, or wired dry contact). During the assessment I verify your unit and only recommend a reliable control method.
+                                        </p>
+                                    </div></div>
+                                </div>
+
+                                <div class="faq-item bg-slate-900/50 border border-slate-800 rounded-2xl overflow-hidden" data-open="false">
+                                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-900/80 transition-colors" aria-expanded="false">
+                                        <span class="text-base sm:text-lg font-bold text-white">Does the noise monitor record conversations?</span>
+                                        <i data-lucide="chevron-down" class="w-5 h-5 text-sky-400 shrink-0 transition-transform duration-300 faq-chevron"></i>
+                                    </button>
+                                    <div class="faq-answer"><div class="faq-answer-inner">
+                                        <p class="px-6 pb-5 text-sm sm:text-base text-slate-300 leading-relaxed border-t border-slate-800/60 pt-4">
+                                            No. It measures decibel levels only and never records speech or stores audio clips. Guests must always be informed about the sensor's presence.
+                                        </p>
+                                    </div></div>
+                                </div>
+
+                                <div class="faq-item bg-slate-900/50 border border-slate-800 rounded-2xl overflow-hidden" data-open="false">
+                                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-900/80 transition-colors" aria-expanded="false">
+                                        <span class="text-base sm:text-lg font-bold text-white">Is a Home Assistant hub mandatory?</span>
+                                        <i data-lucide="chevron-down" class="w-5 h-5 text-sky-400 shrink-0 transition-transform duration-300 faq-chevron"></i>
+                                    </button>
+                                    <div class="faq-answer"><div class="faq-answer-inner">
+                                        <p class="px-6 pb-5 text-sm sm:text-base text-slate-300 leading-relaxed border-t border-slate-800/60 pt-4">
+                                            Not for standalone features like CsendŐr or a single smart lock. For coordinating multiple modules and within the ApartmanŐr system, a local hub keeps everything unified and reliable.
+                                        </p>
+                                    </div></div>
+                                </div>
+
+                                <div class="faq-item bg-slate-900/50 border border-slate-800 rounded-2xl overflow-hidden" data-open="false">
+                                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-900/80 transition-colors" aria-expanded="false">
+                                        <span class="text-base sm:text-lg font-bold text-white">Are there monthly fees?</span>
+                                        <i data-lucide="chevron-down" class="w-5 h-5 text-sky-400 shrink-0 transition-transform duration-300 faq-chevron"></i>
+                                    </button>
+                                    <div class="faq-answer"><div class="faq-answer-inner">
+                                        <p class="px-6 pb-5 text-sm sm:text-base text-slate-300 leading-relaxed border-t border-slate-800/60 pt-4">
+                                            HelyiOkos charges no mandatory monthly fee for installation or configuration. If specific third-party cloud features carry an optional subscription, that is always stated clearly upfront in your quote.
+                                        </p>
+                                    </div></div>
+                                </div>
+
+                                <div class="faq-item bg-slate-900/50 border border-slate-800 rounded-2xl overflow-hidden" data-open="false">
+                                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-900/80 transition-colors" aria-expanded="false">
+                                        <span class="text-base sm:text-lg font-bold text-white">What warranty covers the installed devices?</span>
+                                        <i data-lucide="chevron-down" class="w-5 h-5 text-sky-400 shrink-0 transition-transform duration-300 faq-chevron"></i>
+                                    </button>
+                                    <div class="faq-answer"><div class="faq-answer-inner">
+                                        <p class="px-6 pb-5 text-sm sm:text-base text-slate-300 leading-relaxed border-t border-slate-800/60 pt-4">
+                                            Hardware carries statutory and manufacturer warranty coverage, and workmanship comes with written support and troubleshooting terms specified in your quote.
+                                        </p>
+                                    </div></div>
+                                </div>
+
+                                <div class="faq-item bg-slate-900/50 border border-slate-800 rounded-2xl overflow-hidden" data-open="false">
+                                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-900/80 transition-colors" aria-expanded="false">
+                                        <span class="text-base sm:text-lg font-bold text-white">Can the system be modified or expanded later?</span>
+                                        <i data-lucide="chevron-down" class="w-5 h-5 text-sky-400 shrink-0 transition-transform duration-300 faq-chevron"></i>
+                                    </button>
+                                    <div class="faq-answer"><div class="faq-answer-inner">
+                                        <p class="px-6 pb-5 text-sm sm:text-base text-slate-300 leading-relaxed border-t border-slate-800/60 pt-4">
+                                            Yes. All setups are modular, so new sensors, additional rooms, or adjusted automation rules can be added later as needed.
+                                        </p>
+                                    </div></div>
+                                </div>
+
+                                <div class="faq-item bg-slate-900/50 border border-slate-800 rounded-2xl overflow-hidden" data-open="false">
+                                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-900/80 transition-colors" aria-expanded="false">
+                                        <span class="text-base sm:text-lg font-bold text-white">How do the multi-apartment discount and referral cashback work?</span>
+                                        <i data-lucide="chevron-down" class="w-5 h-5 text-sky-400 shrink-0 transition-transform duration-300 faq-chevron"></i>
+                                    </button>
+                                    <div class="faq-answer"><div class="faq-answer-inner">
+                                        <p class="px-6 pb-5 text-sm sm:text-base text-slate-300 leading-relaxed border-t border-slate-800/60 pt-4">
+                                            When ordering the ApartmanŐr package for multiple apartments together, the estimator automatically deducts 20,000 HUF (2 units), 40,000 HUF (3 units), or 60,000 HUF (4+ units) – this multi-unit discount applies exclusively to ApartmanŐr. For referrals, once your referred host completes installation, you receive 10,000 HUF (CsendŐr), 15,000 HUF (KlímaŐr), or 25,000 HUF (ApartmanŐr) cashback.
+                                        </p>
+                                    </div></div>
+                                </div>
+                            </div>
+                        </section>
+
+                    </div>
                 </div>
             </div>
         </section>
@@ -1778,138 +1634,62 @@
             btn.setAttribute('aria-expanded', String(!isOpen));
         };
 
-        // --- CONFIGURATOR & DEMO LOGIC ---
+        // --- CONFIGURATOR & DETAILS DRAWER LOGIC ---
         const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwIu3kcAPtTSZjQ9o8KztX9z8bXHQsOT85BaEyUhMQxGsYgjVDl1DscToXp8wF863EP/exec";
         window.lastGeneratedHostMailSubject = "";
         window.lastGeneratedHostMailBody = "";
 
-        // --- SYSTEM DEMO (SIMULATED INTERFACE) ---
-        const DEMO_SCENARIOS = {
-            arrival: {
-                acValue: "Cooling · 22 °C",
-                acBadge: "Active comfort mode",
-                acBadgeClass: "bg-sky-500/15 border-sky-500/30 text-sky-300",
-                windowValue: "Closed",
-                windowBadge: "Openings secured",
-                windowBadgeClass: "bg-emerald-500/15 border-emerald-500/30 text-emerald-300",
-                noiseValue: "44 dB",
-                noiseBadge: "Normal range (below threshold)",
-                noiseBadgeClass: "bg-emerald-500/15 border-emerald-500/30 text-emerald-300",
-                waterValue: "Dry",
-                waterBadge: "No leak detected",
-                waterBadgeClass: "bg-emerald-500/15 border-emerald-500/30 text-emerald-300",
-                summary: "The guest has arrived, windows are closed, the AC is running at 22 °C comfort mode, and both noise levels and water sensors are normal."
-            },
-            window: {
-                acValue: "Paused",
-                acBadge: "Stopped due to open window",
-                acBadgeClass: "bg-amber-500/15 border-amber-500/30 text-amber-300",
-                windowValue: "Open (balcony door)",
-                windowBadge: "Contact sensor triggered",
-                windowBadgeClass: "bg-amber-500/15 border-amber-500/30 text-amber-300",
-                noiseValue: "49 dB",
-                noiseBadge: "Normal range (below threshold)",
-                noiseBadgeClass: "bg-emerald-500/15 border-emerald-500/30 text-emerald-300",
-                waterValue: "Dry",
-                waterBadge: "No leak detected",
-                waterBadgeClass: "bg-emerald-500/15 border-emerald-500/30 text-emerald-300",
-                summary: "The balcony door remained open, so after the configured delay the AC controller paused cooling to avoid unnecessary energy waste."
-            },
-            noise: {
-                acValue: "Cooling · 22 °C",
-                acBadge: "Active comfort mode",
-                acBadgeClass: "bg-sky-500/15 border-sky-500/30 text-sky-300",
-                windowValue: "Closed",
-                windowBadge: "Openings secured",
-                windowBadgeClass: "bg-emerald-500/15 border-emerald-500/30 text-emerald-300",
-                noiseValue: "78 dB (10+ min)",
-                noiseBadge: "Above threshold · Alert sent",
-                noiseBadgeClass: "bg-amber-500/15 border-amber-500/35 text-amber-300",
-                waterValue: "Dry",
-                waterBadge: "No leak detected",
-                waterBadgeClass: "bg-emerald-500/15 border-emerald-500/30 text-emerald-300",
-                summary: "Due to sustained high sound levels (78 dB), the system sent a host notification—with zero audio clips or speech recorded."
-            },
-            leak: {
-                acValue: "Cooling · 22 °C",
-                acBadge: "Active comfort mode",
-                acBadgeClass: "bg-sky-500/15 border-sky-500/30 text-sky-300",
-                windowValue: "Closed",
-                windowBadge: "Openings secured",
-                windowBadgeClass: "bg-emerald-500/15 border-emerald-500/30 text-emerald-300",
-                noiseValue: "41 dB",
-                noiseBadge: "Normal range (below threshold)",
-                noiseBadgeClass: "bg-emerald-500/15 border-emerald-500/30 text-emerald-300",
-                waterValue: "Moisture detected",
-                waterBadge: "Alert sent · Bathroom",
-                waterBadgeClass: "bg-rose-500/15 border-rose-500/35 text-rose-300",
-                summary: "The leak sensor near the bathroom detected moisture and sent an immediate alert; with an optional motorized valve, the main water supply can also be shut off."
-            },
-            eco: {
-                acValue: "Eco · 26 °C / Off",
-                acBadge: "Post-checkout idle mode",
-                acBadgeClass: "bg-emerald-500/15 border-emerald-500/30 text-emerald-300",
-                windowValue: "Closed",
-                windowBadge: "Openings checked",
-                windowBadgeClass: "bg-emerald-500/15 border-emerald-500/30 text-emerald-300",
-                noiseValue: "33 dB",
-                noiseBadge: "Vacant apartment · Quiet",
-                noiseBadgeClass: "bg-slate-800 border-slate-700 text-slate-300",
-                waterValue: "Dry",
-                waterBadge: "No leak detected",
-                waterBadgeClass: "bg-emerald-500/15 border-emerald-500/30 text-emerald-300",
-                summary: "After guest checkout, the apartment automatically shifted into an energy-saving idle profile until the next arrival."
+        // --- COLLAPSIBLE DETAILS DRAWER ---
+        const DETAIL_ANCHOR_IDS = ['more-info', 'problems', 'addons', 'in-practice', 'process', 'about', 'faq'];
+
+        window.setDetailsDrawerOpen = function(shouldOpen) {
+            const drawer = document.getElementById('details-drawer');
+            const btn = document.getElementById('toggle-details-btn');
+            const label = document.getElementById('toggle-details-label');
+            if (!drawer || !btn) return;
+            drawer.setAttribute('data-open', String(shouldOpen));
+            btn.setAttribute('aria-expanded', String(shouldOpen));
+            if (label) {
+                label.textContent = shouldOpen
+                    ? 'Close detailed information'
+                    : 'Open detailed information';
             }
         };
 
-        window.setDemoScenario = function(scenarioKey) {
-            const data = DEMO_SCENARIOS[scenarioKey];
-            if (!data) return;
+        window.toggleDetailsDrawer = function(forceOpen) {
+            const drawer = document.getElementById('details-drawer');
+            if (!drawer) return;
+            const currentlyOpen = drawer.getAttribute('data-open') === 'true';
+            const nextState = typeof forceOpen === 'boolean' ? forceOpen : !currentlyOpen;
+            window.setDetailsDrawerOpen(nextState);
+        };
 
-            document.querySelectorAll('.demo-scenario-btn').forEach(btn => {
-                const isActive = btn.getAttribute('data-demo-btn') === scenarioKey;
-                btn.className = isActive
-                    ? 'demo-scenario-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer bg-sky-500 text-slate-950 border-sky-400'
-                    : 'demo-scenario-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-700';
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', (e) => {
+                const hash = anchor.getAttribute('href')?.slice(1);
+                if (hash && DETAIL_ANCHOR_IDS.includes(hash)) {
+                    window.setDetailsDrawerOpen(true);
+                    const targetEl = document.getElementById(hash);
+                    if (targetEl) {
+                        e.preventDefault();
+                        setTimeout(() => {
+                            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }, 80);
+                    }
+                }
             });
+        });
 
-            const baseBadge = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs font-bold ';
-
-            const acVal = document.getElementById('demo-ac-value');
-            const acBadge = document.getElementById('demo-ac-badge');
-            if (acVal) acVal.textContent = data.acValue;
-            if (acBadge) {
-                acBadge.textContent = data.acBadge;
-                acBadge.className = baseBadge + data.acBadgeClass;
-            }
-
-            const winVal = document.getElementById('demo-window-value');
-            const winBadge = document.getElementById('demo-window-badge');
-            if (winVal) winVal.textContent = data.windowValue;
-            if (winBadge) {
-                winBadge.textContent = data.windowBadge;
-                winBadge.className = baseBadge + data.windowBadgeClass;
-            }
-
-            const noiseVal = document.getElementById('demo-noise-value');
-            const noiseBadge = document.getElementById('demo-noise-badge');
-            if (noiseVal) noiseVal.textContent = data.noiseValue;
-            if (noiseBadge) {
-                noiseBadge.textContent = data.noiseBadge;
-                noiseBadge.className = baseBadge + data.noiseBadgeClass;
-            }
-
-            const waterVal = document.getElementById('demo-water-value');
-            const waterBadge = document.getElementById('demo-water-badge');
-            if (waterVal) waterVal.textContent = data.waterValue;
-            if (waterBadge) {
-                waterBadge.textContent = data.waterBadge;
-                waterBadge.className = baseBadge + data.waterBadgeClass;
-            }
-
-            const summaryEl = document.getElementById('demo-event-summary');
-            if (summaryEl) {
-                summaryEl.innerHTML = `<span class="font-bold text-white">Demo event:</span> ${data.summary}`;
+        window.checkInitialDetailHash = function() {
+            const hash = window.location.hash ? window.location.hash.slice(1) : '';
+            if (hash && DETAIL_ANCHOR_IDS.includes(hash)) {
+                window.setDetailsDrawerOpen(true);
+                const targetEl = document.getElementById(hash);
+                if (targetEl) {
+                    setTimeout(() => {
+                        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 120);
+                }
             }
         };
 
@@ -1931,8 +1711,15 @@
             return String(Math.round(amount)).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + ' HUF';
         };
 
+        window.getMultiApartmentDiscount = function(apartments) {
+            if (apartments >= 4) return 60000;
+            if (apartments === 3) return 40000;
+            if (apartments === 2) return 20000;
+            return 0;
+        };
+
         window.calculateHostOfferEstimate = function() {
-            const apartments = parseInt(document.getElementById('cfg-apartments')?.value || "1", 10) || 1;
+            const apartments = Math.max(1, parseInt(document.getElementById('cfg-apartments')?.value || "1", 10) || 1);
             const hasAc = Boolean(document.getElementById('opt-ac')?.checked);
             const hasNoise = Boolean(document.getElementById('opt-noise')?.checked);
             const hasLeak = Boolean(document.getElementById('opt-leak')?.checked);
@@ -1951,7 +1738,7 @@
                 basePerUnit = 279900;
             } else if (hasNoise) {
                 packageName = "CsendŐr – Noise monitoring & neighbor protection";
-                basePerUnit = 199900;
+                basePerUnit = 79900;
             } else if (hasAc) {
                 packageName = "KlímaŐr – Climate control & utility protection";
                 basePerUnit = 179900;
@@ -1959,18 +1746,23 @@
                 packageName = "Keyless guest entry (Smart lock)";
             }
 
+            const isApartmanOr = basePerUnit === 279900;
             const lockPerUnit = hasLock ? 60000 : 0;
             const baseTotal = basePerUnit * apartments;
             const lockTotal = lockPerUnit * apartments;
-            const total = baseTotal + lockTotal;
+            const rawSubtotal = baseTotal + lockTotal;
+            const potentialDiscount = window.getMultiApartmentDiscount(apartments);
+            const discount = isApartmanOr ? potentialDiscount : 0;
+            const total = Math.max(0, rawSubtotal - discount);
 
-            const hasUnpricedExtraOnly = total === 0;
+            const hasUnpricedExtraOnly = rawSubtotal === 0;
             const totalDisplay = hasUnpricedExtraOnly
                 ? "Based on custom assessment"
                 : `from ${window.formatHufEn(total)}${extraCount > 0 && basePerUnit === 0 ? " + add-ons" : ""}`;
 
             return {
                 apartments,
+                isApartmanOr,
                 hasAc,
                 hasNoise,
                 hasLock,
@@ -1980,6 +1772,9 @@
                 baseTotal,
                 lockPerUnit,
                 lockTotal,
+                rawSubtotal,
+                discount,
+                potentialDiscount,
                 total,
                 totalDisplay
             };
@@ -1987,10 +1782,11 @@
 
         window.updateConfiguratorSummary = function() {
             const solutions = window.getSelectedSolutions();
-            const apartments = parseInt(document.getElementById('cfg-apartments')?.value || "1", 10) || 1;
+            const apartments = Math.max(1, parseInt(document.getElementById('cfg-apartments')?.value || "1", 10) || 1);
             const city = document.getElementById('cfg-city')?.value?.trim() || "Not specified";
             const hvac = document.getElementById('cfg-hvac')?.value?.trim() || "Not specified";
             const existing = document.querySelector('input[name="cfg-existing"]:checked')?.value || "No, none yet";
+            const referral = document.getElementById('cfg-referral')?.value?.trim() || "";
             const est = window.calculateHostOfferEstimate();
 
             const sumSolutions = document.getElementById('sum-solutions');
@@ -1998,12 +1794,17 @@
             const sumCity = document.getElementById('sum-city');
             const sumHvac = document.getElementById('sum-hvac');
             const sumExisting = document.getElementById('sum-existing');
+            const refRow = document.getElementById('sum-referral-row');
+            const refVal = document.getElementById('sum-referral');
 
             const pkgRow = document.getElementById('sum-package-row');
             const pkgName = document.getElementById('sum-package-name');
             const pkgPrice = document.getElementById('sum-package-price');
             const lockRow = document.getElementById('sum-lock-row');
             const lockPrice = document.getElementById('sum-lock-price');
+            const discRow = document.getElementById('sum-discount-row');
+            const discLabel = document.getElementById('sum-discount-label');
+            const discPrice = document.getElementById('sum-discount-price');
             const totalPrice = document.getElementById('sum-total-price');
 
             if (sumSolutions) {
@@ -2013,6 +1814,15 @@
             if (sumCity) sumCity.textContent = city;
             if (sumHvac) sumHvac.textContent = hvac;
             if (sumExisting) sumExisting.textContent = existing;
+
+            if (refRow && refVal) {
+                if (referral) {
+                    refRow.classList.remove('hidden');
+                    refVal.textContent = referral;
+                } else {
+                    refRow.classList.add('hidden');
+                }
+            }
 
             if (pkgRow && pkgName && pkgPrice) {
                 if (est.baseTotal > 0) {
@@ -2030,6 +1840,16 @@
                     lockPrice.textContent = `+ from ${window.formatHufEn(est.lockTotal)}`;
                 } else {
                     lockRow.classList.add('hidden');
+                }
+            }
+
+            if (discRow && discLabel && discPrice) {
+                if (est.discount > 0) {
+                    discRow.classList.remove('hidden');
+                    discLabel.textContent = `ApartmanŐr multi-unit discount (${apartments} units):`;
+                    discPrice.textContent = `- ${window.formatHufEn(est.discount)}`;
+                } else {
+                    discRow.classList.add('hidden');
                 }
             }
 
@@ -2060,13 +1880,13 @@
             } else if (type === 'zajfigyelés') {
                 const el = document.getElementById('opt-noise');
                 if (el) el.checked = true;
-                feedbackText = "CsendŐr (from 199,900 HUF) selected – feel free to add other modules.";
+                feedbackText = "CsendŐr (from 79,900 HUF) selected – feel free to add other modules.";
             } else if (type === 'apartmanor') {
                 ['opt-ac', 'opt-noise', 'opt-leak'].forEach(id => {
                     const el = document.getElementById(id);
                     if (el) el.checked = true;
                 });
-                feedbackText = "ApartmanŐr modular base setup (from 279,900 HUF) selected – customize modules freely.";
+                feedbackText = "ApartmanŐr modular base setup (from 279,900 HUF, includes WaterGuard + hub) selected.";
             } else if (interestLabel) {
                 feedbackText = `${interestLabel} selected in the estimator.`;
             }
@@ -2098,10 +1918,11 @@
             if (!name || !email || !phone) return;
 
             const solutions = window.getSelectedSolutions();
-            const apartments = parseInt(document.getElementById('cfg-apartments')?.value || "1", 10) || 1;
+            const apartments = Math.max(1, parseInt(document.getElementById('cfg-apartments')?.value || "1", 10) || 1);
             const city = document.getElementById('cfg-city')?.value?.trim() || "Not specified";
             const hvac = document.getElementById('cfg-hvac')?.value?.trim() || "Not specified";
             const existing = document.querySelector('input[name="cfg-existing"]:checked')?.value || "No, none yet";
+            const referral = document.getElementById('cfg-referral')?.value?.trim() || "";
             const note = document.getElementById('cfg-note')?.value?.trim() || "None";
             const est = window.calculateHostOfferEstimate();
 
@@ -2117,9 +1938,12 @@
             if (est.hasLock) {
                 priceBreakdownLines.push(`Smart lock add-on (separate item, ${apartments} unit(s)): + from ${window.formatHufEn(est.lockTotal)}`);
             }
-            priceBreakdownLines.push(`Estimated starting guide price: ${est.totalDisplay}`);
+            if (est.discount > 0) {
+                priceBreakdownLines.push(`ApartmanŐr multi-apartment discount (${apartments} apartments): - ${window.formatHufEn(est.discount)}`);
+            }
+            priceBreakdownLines.push(`Estimated starting guide price total: ${est.totalDisplay}`);
 
-            const hostEmailSubject = `New Host Automation Inquiry [#${trackingId}] - ${name}${est.total > 0 ? " (" + est.totalDisplay + ")" : ""}`;
+            const hostEmailSubject = `New Host Automation Inquiry [#${trackingId}] - ${name} (${est.totalDisplay})`;
             const hostEmailBody = `Dear Levente Nagy,
 
 A new short-term rental automation inquiry was submitted via HelyiOkos.
@@ -2129,7 +1953,7 @@ CONTACT DETAILS:
 Name: ${name}
 Email: ${email}
 Phone: ${phone}
-Property location: ${city}
+Property location: ${city}${referral ? `\nReferrer name / code (for referral cashback): ${referral}` : ''}
 
 PROPERTY & REQUIREMENTS:
 -------------------------------------
@@ -2160,12 +1984,30 @@ ${note}`;
                 if (typeof lucide !== 'undefined') lucide.createIcons();
             }
 
+            const emailFunctionLines = [...(solutions.length > 0 ? solutions : ["Custom Needs Assessment"])];
+            if (est.baseTotal > 0) {
+                emailFunctionLines.push(`Base package guide price (${est.packageName.split('–')[0].trim()}): from ${window.formatHufEn(est.baseTotal)}`);
+            }
+            if (est.hasLock) {
+                emailFunctionLines.push(`Smart lock add-on (separate item): + from ${window.formatHufEn(est.lockTotal)}`);
+            }
+            if (est.discount > 0) {
+                emailFunctionLines.push(`ApartmanŐr multi-unit discount (${apartments} units): - ${window.formatHufEn(est.discount)}`);
+            }
+            if (referral) {
+                emailFunctionLines.push(`Referrer noted: ${referral}`);
+            }
+            emailFunctionLines.push(`Total starting guide price: ${est.totalDisplay} (non-fixed, confirmed after assessment)`);
+
             const structuredItems = [];
             if (est.baseTotal > 0) {
                 structuredItems.push({ name: est.packageName, price: est.basePerUnit, count: apartments });
             }
             if (est.hasLock) {
                 structuredItems.push({ name: "Smart lock add-on", price: 60000, count: apartments });
+            }
+            if (est.discount > 0) {
+                structuredItems.push({ name: `ApartmanŐr multi-unit discount (${apartments} units)`, price: -est.discount, count: 1 });
             }
             if (structuredItems.length === 0) {
                 (solutions.length > 0 ? solutions : ["Custom Needs Assessment"]).forEach(s => {
@@ -2179,17 +2021,19 @@ ${note}`;
                 email: email,
                 phone: phone,
                 address: city,
+                referralName: referral,
                 customProblem: note,
                 total: est.total,
-                totalDisplay: est.total > 0 ? est.totalDisplay : "",
+                totalDisplay: est.totalDisplay,
                 basePackageName: est.packageName,
                 basePackagePrice: est.baseTotal,
                 smartLockSelected: est.hasLock,
                 smartLockPrice: est.lockTotal,
+                multiUnitDiscount: est.discount,
                 propertyType: "Short-Term Rental / Apartment",
                 rooms: `${apartments} apartment(s)`,
-                goal: `${est.packageName}${est.hasLock ? " + Smart lock (+60,000 HUF)" : ""} (${est.totalDisplay})`,
-                basicFunctions: solutions.length > 0 ? solutions : ["Custom Needs Assessment"],
+                goal: `${est.packageName}${est.hasLock ? " + Smart lock (+60,000 HUF)" : ""}${est.discount > 0 ? ` (-${window.formatHufEn(est.discount)} discount)` : ""} (${est.totalDisplay})`,
+                basicFunctions: emailFunctionLines,
                 proFunctions: [],
                 has230V: true,
                 systemName: `HelyiOkos Host Configurator (${apartments} apartment(s))`,
@@ -2400,11 +2244,13 @@ ${note}`;
                 setTimeout(initCalendly, 300);
                 checkCookieConsent();
                 window.updateConfiguratorSummary();
+                window.checkInitialDetailHash();
             });
         } else {
             setTimeout(initCalendly, 300);
             checkCookieConsent();
             window.updateConfiguratorSummary();
+            window.checkInitialDetailHash();
         }
     </script>
 

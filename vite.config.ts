@@ -20,8 +20,6 @@ export default defineConfig(({mode}) => {
         input: {
           main: path.resolve(__dirname, 'index.html'),
           mainEn: path.resolve(__dirname, 'index-en.html'),
-          szallasadok: path.resolve(__dirname, 'szallasadok.html'),
-          szallasadokEn: path.resolve(__dirname, 'szallasadok-en.html'),
           okosotthon: path.resolve(__dirname, 'okosotthon.html'),
           okosotthonEn: path.resolve(__dirname, 'okosotthon-en.html'),
           foglalas: path.resolve(__dirname, 'foglalas.html'),
