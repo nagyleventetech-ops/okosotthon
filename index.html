@@ -520,7 +520,7 @@
                         <div>
                             <div class="text-xl font-display font-black text-white tabular-nums mb-1.5">Decibel-küszöb</div>
                             <p class="text-xs sm:text-sm text-amber-300 font-medium leading-relaxed">
-                                Tartós zajnál riaszt – beszédet és hangfelvételt sosem rögzít.
+                                Tartós zaj vagy tömeg esetén riaszt – kamera és hangfelvétel nélkül.
                             </p>
                         </div>
                     </div>
@@ -681,7 +681,7 @@
                             CsendŐr
                         </h3>
                         <p class="text-sm sm:text-base text-slate-300 leading-relaxed pb-6 mb-6 border-b border-slate-800/80">
-                            Ha időben szeretne tudni a túl hangos társaságról, még mielőtt a szomszéd telefonál.
+                            Ha időben szeretne tudni a túl hangos társaságról vagy a megengedettnél nagyobb létszámról, még mielőtt a szomszéd telefonál.
                         </p>
 
                         <ul class="space-y-3.5 text-sm sm:text-base text-slate-200 mb-6">
@@ -691,23 +691,27 @@
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-1"></i>
-                                <span>Azonnali értesítést küld, ha tartósan magas a hangerő.</span>
+                                <span>Tömegfigyelés: jelzi, ha a szálláshelyen a megszokottnál nagyobb társaság gyűlik össze.</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-1"></i>
-                                <span>Csak hangerőt mér – beszélgetést vagy hangfelvételt sosem rögzít.</span>
+                                <span>Azonnali értesítést küld tartós zaj vagy nem várt létszámnövekedés esetén.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-1"></i>
+                                <span>Kamera és hangrögzítés nélkül működik – képet vagy beszélgetést sosem rögzít.</span>
                             </li>
                         </ul>
 
-                        <p class="text-xs text-slate-400 leading-relaxed pt-4 border-t border-slate-800/70 mb-6">
-                            Adatvédelem: a vendégeket a hirdetésben tájékoztatni kell a zajszintmérő jelenlétéről.
+                        <p class="text-xs text-slate-400 leading-relaxed pt-3.5 border-t border-slate-800/70 mb-5">
+                            Vendégtájékoztatás szükséges · Angol nyelvű app (magyar útmutatóval; ApartmanŐrrel magyar felület). <a href="#gyik" class="text-amber-300/90 hover:text-amber-200 underline underline-offset-2 whitespace-nowrap">Részletek</a>
                         </p>
                     </div>
 
                     <div class="pt-6 border-t border-slate-800/75">
                         <div class="mb-5">
                             <div class="text-2xl sm:text-3xl font-display font-black text-white tabular-nums">
-                                79 900 Ft<span class="text-base sm:text-lg font-bold text-amber-400">-tól</span>
+                                99 900 Ft<span class="text-base sm:text-lg font-bold text-amber-400">-tól</span>
                             </div>
                             <p class="text-xs text-slate-400 font-medium mt-1">Eszközzel és teljes beállítással</p>
                         </div>
@@ -1469,12 +1473,24 @@
 
                                 <div class="faq-item bg-slate-900/50 border border-slate-800 rounded-2xl overflow-hidden" data-open="false">
                                     <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-900/80 transition-colors" aria-expanded="false">
-                                        <span class="text-base sm:text-lg font-bold text-white">Rögzíti a zajfigyelő a beszélgetéseket?</span>
+                                        <span class="text-base sm:text-lg font-bold text-white">Rögzít képet vagy beszélgetéseket a CsendŐr?</span>
                                         <i data-lucide="chevron-down" class="w-5 h-5 text-sky-400 shrink-0 transition-transform duration-300 faq-chevron"></i>
                                     </button>
                                     <div class="faq-answer"><div class="faq-answer-inner">
                                         <p class="px-6 pb-5 text-sm sm:text-base text-slate-300 leading-relaxed border-t border-slate-800/60 pt-4">
-                                            Nem. Kizárólag a zajszintet (decibelértéket) méri, nem rögzít beszélgetéseket vagy hangfelvételeket. A vendégeket a készülék jelenlétéről tájékoztatni kell.
+                                            Nem. Kizárólag a zajszintet (decibelértéket) és a helyiségben tartózkodók becsült tömegszintjét figyeli kamera nélkül – nem készít képfelvételt, és nem rögzít beszélgetéseket vagy hangfelvételeket. A vendégeket a készülék jelenlétéről tájékoztatni kell.
+                                        </p>
+                                    </div></div>
+                                </div>
+
+                                <div class="faq-item bg-slate-900/50 border border-slate-800 rounded-2xl overflow-hidden" data-open="false">
+                                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer hover:bg-slate-900/80 transition-colors" aria-expanded="false">
+                                        <span class="text-base sm:text-lg font-bold text-white">Milyen nyelvű a mobilalkalmazás és a kezelőfelület?</span>
+                                        <i data-lucide="chevron-down" class="w-5 h-5 text-sky-400 shrink-0 transition-transform duration-300 faq-chevron"></i>
+                                    </button>
+                                    <div class="faq-answer"><div class="faq-answer-inner">
+                                        <p class="px-6 pb-5 text-sm sm:text-base text-slate-300 leading-relaxed border-t border-slate-800/60 pt-4">
+                                            Az önálló zaj- és tömegfigyelő szenzor (CsendŐr) gyári mobilalkalmazása jelenleg angol nyelvű kezelőfelülettel érhető el – a teljes beállítást és a magyar nyelvű használati útmutatót a telepítéskor biztosítom. Központi egységgel (ApartmanŐr) a kezelőfelület teljesen magyar nyelvű.
                                         </p>
                                     </div></div>
                                 </div>
@@ -1742,7 +1758,7 @@
                 basePerUnit = 279900;
             } else if (hasNoise) {
                 packageName = "CsendŐr – Zajfigyelés és szomszédvédelem";
-                basePerUnit = 79900;
+                basePerUnit = 99900;
             } else if (hasAc) {
                 packageName = "KlímaŐr – Klímavezérlés és rezsivédelem";
                 basePerUnit = 179900;
@@ -1884,7 +1900,7 @@
             } else if (type === 'zajfigyelés') {
                 const el = document.getElementById('opt-noise');
                 if (el) el.checked = true;
-                feedbackText = "CsendŐr (79 900 Ft-tól) kijelölve – igény szerint más modulokkal is kiegészítheti.";
+                feedbackText = "CsendŐr (99 900 Ft-tól) kijelölve – igény szerint más modulokkal is kiegészítheti.";
             } else if (type === 'apartmanor') {
                 ['opt-ac', 'opt-noise', 'opt-leak'].forEach(id => {
                     const el = document.getElementById(id);
