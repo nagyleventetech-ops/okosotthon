@@ -360,7 +360,7 @@
         <div id="mobile-menu" class="hidden xl:hidden absolute top-full left-0 w-full bg-slate-950/95 backdrop-blur-2xl border-b border-slate-900 shadow-2xl">
             <div class="flex flex-col py-2">
                 <a href="#rendszer-attekinto" class="mobile-nav-link">Rendszer-áttekintő</a>
-                <a href="#megoldasok" class="mobile-nav-link">Csomagok és kedvezmények</a>
+                <a href="#megoldasok" class="mobile-nav-link">Csomagok</a>
                 <a href="#igenyfelmero" class="mobile-nav-link text-sky-400">Kalkulátor és ajánlatkérés</a>
                 <a href="#foglalas" class="mobile-nav-link">Időpontfoglalás</a>
                 <a href="#kapcsolat" class="mobile-nav-link">Kapcsolat</a>
@@ -547,63 +547,63 @@
 
         <!-- 3. SZOLGÁLTATÁSI CSOMAGOK + KEDVEZMÉNYEK -->
         <section id="megoldasok" class="mb-20 md:mb-24 scroll-reveal">
-            <div class="text-center max-w-2xl mx-auto mb-12">
+            <div class="text-center max-w-3xl mx-auto mb-10">
                 <p class="text-xs sm:text-sm uppercase font-extrabold text-sky-400 tracking-[0.18em] mb-3">
                     Csomagok és induló irányárak
                 </p>
-                <h2 class="text-3xl sm:text-4xl font-display font-black text-white leading-tight mb-4">
+                <h2 class="text-3xl sm:text-4xl font-display font-black text-white leading-tight mb-3 text-balance">
                     Válassza ki, mire van szüksége az apartmanban
                 </h2>
-                <p class="text-slate-400 text-base sm:text-lg leading-relaxed">
+                <p class="text-slate-400 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
                     Minden csomag az eszközökkel és a teljes beállítással együtt értendő – a pontos árat minden esetben helyszíni felmérés után adom meg.
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
 
                 <!-- CSOMAG 1: KLÍMAŐR -->
-                <article class="bg-slate-900/55 border border-slate-800 hover:border-sky-500/45 rounded-[2rem] p-7 sm:p-8 flex flex-col justify-between backdrop-blur-xl transition-all duration-300 shadow-xl">
-                    <div>
-                        <div class="flex items-center gap-3.5 mb-6">
-                            <div class="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-500/25 flex items-center justify-center text-sky-400 shrink-0">
+                <article class="bg-slate-900/55 border border-slate-800 hover:border-sky-500/45 rounded-[1.75rem] p-6 sm:p-7 flex flex-col justify-between backdrop-blur-xl transition-all duration-300 shadow-xl">
+                    <div class="flex flex-col flex-1">
+                        <div class="flex items-center gap-3 mb-4 min-h-[2.5rem]">
+                            <div class="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/25 flex items-center justify-center text-sky-400 shrink-0">
                                 <i data-lucide="snowflake" class="w-5 h-5"></i>
                             </div>
-                            <p class="text-xs font-extrabold uppercase tracking-wider text-sky-400">
+                            <p class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-sky-400 leading-tight">
                                 Rezsi és klíma védelmére
                             </p>
                         </div>
 
-                        <h3 class="text-2xl sm:text-3xl font-display font-black text-white tracking-tight mb-2">
+                        <h3 class="text-2xl font-display font-black text-white tracking-tight mb-1.5">
                             KlímaŐr
                         </h3>
-                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed pb-6 mb-6 border-b border-slate-800/80">
-                            Ha elege van abból, hogy a klíma nyitott ablaknál vagy üres lakásban is feleslegesen működik.
+                        <p class="text-sm text-slate-300 leading-relaxed pb-4 mb-4 border-b border-slate-800/80 lg:min-h-[3.75rem]">
+                            Megállítja a felesleges hűtést nyitott ablaknál vagy üres lakásban.
                         </p>
 
-                        <ul class="space-y-3.5 text-sm sm:text-base text-slate-200 mb-8">
+                        <ul class="space-y-2.5 text-sm text-slate-200 leading-snug mb-6">
                             <li class="flex items-start gap-2.5">
-                                <i data-lucide="check" class="w-4 h-4 text-sky-400 shrink-0 mt-1"></i>
+                                <i data-lucide="check" class="w-4 h-4 text-sky-400 shrink-0 mt-0.5"></i>
                                 <span>Nyitott ablaknál vagy erkélyajtónál automatikusan leállítja a klímát.</span>
                             </li>
                             <li class="flex items-start gap-2.5">
-                                <i data-lucide="check" class="w-4 h-4 text-sky-400 shrink-0 mt-1"></i>
+                                <i data-lucide="check" class="w-4 h-4 text-sky-400 shrink-0 mt-0.5"></i>
                                 <span>Két vendég között egy mozdulattal takarékos módra válthat.</span>
                             </li>
                             <li class="flex items-start gap-2.5">
-                                <i data-lucide="check" class="w-4 h-4 text-sky-400 shrink-0 mt-1"></i>
-                                <span>Távolról is bármikor ellenőrizheti, működik-e a hűtés vagy fűtés.</span>
+                                <i data-lucide="check" class="w-4 h-4 text-sky-400 shrink-0 mt-0.5"></i>
+                                <span>Távolról bármikor ellenőrizheti, megy-e a hűtés vagy fűtés.</span>
                             </li>
                         </ul>
                     </div>
 
-                    <div class="pt-6 border-t border-slate-800/75">
-                        <div class="mb-5">
-                            <div class="text-2xl sm:text-3xl font-display font-black text-white tabular-nums">
-                                179 900 Ft<span class="text-base sm:text-lg font-bold text-sky-400">-tól</span>
+                    <div class="pt-5 border-t border-slate-800/75 mt-auto">
+                        <div class="mb-4">
+                            <div class="text-2xl sm:text-[1.75rem] font-display font-black text-white tabular-nums tracking-tight leading-none flex items-baseline">
+                                <span>179 900 Ft</span><span class="text-sm sm:text-base font-bold text-sky-400 font-sans ml-0.5 tracking-normal">-tól</span>
                             </div>
-                            <p class="text-xs text-slate-400 font-medium mt-1">Eszközökkel és teljes beállítással</p>
+                            <p class="text-xs text-slate-400 font-medium mt-1.5 leading-snug">Eszközökkel és teljes beállítással</p>
                         </div>
-                        <button type="button" onclick="selectPackageForInquiry('klimavezérlés', 'KlímaŐr – Klímavezérlés és rezsivédelem')" class="w-full py-3.5 px-5 bg-slate-950 hover:bg-sky-500 text-sky-400 hover:text-slate-950 border border-sky-500/40 hover:border-sky-400 font-extrabold text-sm uppercase tracking-wider rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap">
+                        <button type="button" onclick="selectPackageForInquiry('klimavezérlés', 'KlímaŐr – Klímavezérlés és rezsivédelem')" class="w-full py-3 px-5 bg-slate-950 hover:bg-sky-500 text-sky-400 hover:text-slate-950 border border-sky-500/40 hover:border-sky-400 font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap">
                             Ezt választom
                             <i data-lucide="arrow-right" class="w-4 h-4 shrink-0"></i>
                         </button>
@@ -611,54 +611,52 @@
                 </article>
 
                 <!-- CSOMAG 2 (KIEMELT KÖZÉPSŐ POZÍCIÓ): APARTMANŐR -->
-                <article class="bg-gradient-to-b from-slate-900/90 to-slate-950/95 border-2 border-emerald-500/60 hover:border-emerald-400 rounded-[2rem] p-7 sm:p-8 flex flex-col justify-between backdrop-blur-xl transition-all duration-300 shadow-2xl shadow-emerald-950/30 relative lg:-translate-y-2">
-                    <div>
-                        <div class="flex items-center gap-3.5 mb-6">
-                            <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-center text-emerald-400 shrink-0">
+                <article class="bg-gradient-to-b from-slate-900/95 to-slate-950/95 border-2 border-emerald-500/65 hover:border-emerald-400 rounded-[1.75rem] p-6 sm:p-7 flex flex-col justify-between backdrop-blur-xl transition-all duration-300 shadow-2xl shadow-emerald-950/40 ring-1 ring-emerald-500/15 relative">
+                    <div class="flex flex-col flex-1">
+                        <div class="flex items-center gap-3 mb-4 min-h-[2.5rem]">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-center text-emerald-400 shrink-0">
                                 <i data-lucide="layers" class="w-5 h-5"></i>
                             </div>
-                            <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">
-                                Teljes körű védelem · Legtöbben választják
+                            <p class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-emerald-400 leading-tight">
+                                Teljes védelem · Népszerű
                             </p>
                         </div>
 
-                        <h3 class="text-2xl sm:text-3xl font-display font-black text-white tracking-tight mb-2">
+                        <h3 class="text-2xl font-display font-black text-white tracking-tight mb-1.5">
                             ApartmanŐr
                         </h3>
-                        <p class="text-sm sm:text-base text-slate-200 leading-relaxed pb-6 mb-6 border-b border-slate-800/80">
-                            Ha a klíma, a zaj és a váratlan beázások miatt sem szeretne többé aggódni.
+                        <p class="text-sm text-slate-200 leading-relaxed pb-4 mb-4 border-b border-emerald-500/20 lg:min-h-[3.75rem]">
+                            Klíma, zaj és váratlan beázás – minden egy rendszerben, aggodalom nélkül.
                         </p>
 
-                        <ul class="space-y-3.5 text-sm sm:text-base text-slate-200 mb-8">
+                        <ul class="space-y-2.5 text-sm text-slate-200 leading-snug mb-6">
                             <li class="flex items-start gap-2.5">
-                                <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-1"></i>
-                                <span>Tartalmazza a KlímaŐr és a CsendŐr minden funkcióját egy rendszerben.</span>
+                                <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <span>Tartalmazza a KlímaŐr és a CsendŐr minden funkcióját.</span>
                             </li>
                             <li class="flex items-start gap-2.5">
-                                <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-1"></i>
-                                <span>Vízszivárgás-érzékelő figyelmeztet, ha csőtörés vagy csepegés indul.</span>
+                                <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <span>Vízszivárgás-érzékelő jelez csőtörés vagy csepegés esetén.</span>
                             </li>
                             <li class="flex items-start gap-2.5">
-                                <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-1"></i>
-                                <span>Egyetlen, átlátható központi kezelőfelületről irányíthat mindent.</span>
+                                <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <span>Egyetlen, magyar nyelvű központi felületről irányítható.</span>
                             </li>
                             <li class="flex items-start gap-2.5">
-                                <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-1"></i>
-                                <span>Később is könnyen bővíthető okoszárral vagy fűtésvezérléssel.</span>
+                                <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                                <span>Később okoszárral vagy fűtésvezérléssel is bővíthető.</span>
                             </li>
                         </ul>
                     </div>
 
-                    <div class="pt-6 border-t border-emerald-500/25">
-                        <div class="mb-5">
-                            <div class="text-2xl sm:text-3xl font-display font-black text-white tabular-nums">
-                                279 900 Ft<span class="text-base sm:text-lg font-bold text-emerald-400">-tól</span>
+                    <div class="pt-5 border-t border-emerald-500/25 mt-auto">
+                        <div class="mb-4">
+                            <div class="text-2xl sm:text-[1.75rem] font-display font-black text-white tabular-nums tracking-tight leading-none flex items-baseline">
+                                <span>279 900 Ft</span><span class="text-sm sm:text-base font-bold text-emerald-400 font-sans ml-0.5 tracking-normal">-tól</span>
                             </div>
-                            <p class="text-xs text-emerald-300/90 font-semibold mt-1">
-                                Klíma-, zaj- és vízvédelemmel, központi kezelőfelülettel
-                            </p>
+                            <p class="text-xs text-emerald-300/90 font-semibold mt-1.5 leading-snug">Klíma, zaj és vízvédelem egy felületen</p>
                         </div>
-                        <button type="button" onclick="selectPackageForInquiry('apartmanor', 'ApartmanŐr – Teljes apartmanvédelem')" class="w-full py-3.5 px-5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm uppercase tracking-wider rounded-xl transition-all cursor-pointer shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 whitespace-nowrap">
+                        <button type="button" onclick="selectPackageForInquiry('apartmanor', 'ApartmanŐr – Teljes apartmanvédelem')" class="w-full py-3 px-5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm uppercase tracking-wider rounded-xl transition-all cursor-pointer shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 whitespace-nowrap">
                             Összeállítom a csomagot
                             <i data-lucide="arrow-right" class="w-4 h-4 shrink-0"></i>
                         </button>
@@ -666,56 +664,56 @@
                 </article>
 
                 <!-- CSOMAG 3: CSENDŐR -->
-                <article class="bg-slate-900/55 border border-slate-800 hover:border-amber-500/45 rounded-[2rem] p-7 sm:p-8 flex flex-col justify-between backdrop-blur-xl transition-all duration-300 shadow-xl">
-                    <div>
-                        <div class="flex items-center gap-3.5 mb-6">
-                            <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-center text-amber-400 shrink-0">
+                <article class="bg-slate-900/55 border border-slate-800 hover:border-amber-500/45 rounded-[1.75rem] p-6 sm:p-7 flex flex-col justify-between backdrop-blur-xl transition-all duration-300 shadow-xl">
+                    <div class="flex flex-col flex-1">
+                        <div class="flex items-center gap-3 mb-4 min-h-[2.5rem]">
+                            <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-center text-amber-400 shrink-0">
                                 <i data-lucide="volume-2" class="w-5 h-5"></i>
                             </div>
-                            <p class="text-xs font-extrabold uppercase tracking-wider text-amber-400">
-                                Békés estékhez és szomszédvédelemhez
+                            <p class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-amber-400 leading-tight">
+                                Zaj- és szomszédvédelem
                             </p>
                         </div>
 
-                        <h3 class="text-2xl sm:text-3xl font-display font-black text-white tracking-tight mb-2">
+                        <h3 class="text-2xl font-display font-black text-white tracking-tight mb-1.5">
                             CsendŐr
                         </h3>
-                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed pb-6 mb-6 border-b border-slate-800/80">
-                            Ha időben szeretne tudni a túl hangos társaságról vagy a megengedettnél nagyobb létszámról, még mielőtt a szomszéd telefonál.
+                        <p class="text-sm text-slate-300 leading-relaxed pb-4 mb-4 border-b border-slate-800/80 lg:min-h-[3.75rem]">
+                            Időben jelez hangos társaságról vagy túl nagy létszámról, még a panasz előtt.
                         </p>
 
-                        <ul class="space-y-3.5 text-sm sm:text-base text-slate-200 mb-6">
+                        <ul class="space-y-2.5 text-sm text-slate-200 leading-snug mb-4">
                             <li class="flex items-start gap-2.5">
-                                <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-1"></i>
-                                <span>Decibelalapú zajszintfigyelés az Ön által beállított esti határértékkel.</span>
+                                <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+                                <span>Decibelalapú zajszintfigyelés esti határértékkel.</span>
                             </li>
                             <li class="flex items-start gap-2.5">
-                                <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-1"></i>
-                                <span>Tömegfigyelés: jelzi, ha a szálláshelyen a megszokottnál nagyobb társaság gyűlik össze.</span>
+                                <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+                                <span>Tömegfigyelés: jelzi a megszokottnál nagyobb társaságot.</span>
                             </li>
                             <li class="flex items-start gap-2.5">
-                                <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-1"></i>
-                                <span>Azonnali értesítést küld tartós zaj vagy nem várt létszámnövekedés esetén.</span>
+                                <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+                                <span>Azonnali értesítés tartós zaj vagy létszámnövekedés esetén.</span>
                             </li>
                             <li class="flex items-start gap-2.5">
-                                <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-1"></i>
-                                <span>Kamera és hangrögzítés nélkül működik – képet vagy beszélgetést sosem rögzít.</span>
+                                <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+                                <span>Kamera és hangrögzítés nélkül – képet vagy hangot sosem rögzít.</span>
                             </li>
                         </ul>
 
-                        <p class="text-xs text-slate-400 leading-relaxed pt-3.5 border-t border-slate-800/70 mb-5">
-                            Vendégtájékoztatás szükséges · Angol nyelvű app (magyar útmutatóval; ApartmanŐrrel magyar felület). <a href="#gyik" class="text-amber-300/90 hover:text-amber-200 underline underline-offset-2 whitespace-nowrap">Részletek</a>
+                        <p class="text-[11px] text-slate-400 leading-snug pt-3 border-t border-slate-800/70 mt-auto mb-4">
+                            Vendégtájékoztatás szükséges · Angol app (ApartmanŐrrel magyar). <a href="#gyik" class="text-amber-300/90 hover:text-amber-200 underline underline-offset-2 whitespace-nowrap">Részletek</a>
                         </p>
                     </div>
 
-                    <div class="pt-6 border-t border-slate-800/75">
-                        <div class="mb-5">
-                            <div class="text-2xl sm:text-3xl font-display font-black text-white tabular-nums">
-                                99 900 Ft<span class="text-base sm:text-lg font-bold text-amber-400">-tól</span>
+                    <div class="pt-5 border-t border-slate-800/75 mt-auto">
+                        <div class="mb-4">
+                            <div class="text-2xl sm:text-[1.75rem] font-display font-black text-white tabular-nums tracking-tight leading-none flex items-baseline">
+                                <span>99 900 Ft</span><span class="text-sm sm:text-base font-bold text-amber-400 font-sans ml-0.5 tracking-normal">-tól</span>
                             </div>
-                            <p class="text-xs text-slate-400 font-medium mt-1">Eszközzel és teljes beállítással</p>
+                            <p class="text-xs text-slate-400 font-medium mt-1.5 leading-snug">Eszközzel és teljes beállítással</p>
                         </div>
-                        <button type="button" onclick="selectPackageForInquiry('zajfigyelés', 'CsendŐr – Zajfigyelés és szomszédvédelem')" class="w-full py-3.5 px-5 bg-slate-950 hover:bg-amber-400 text-amber-400 hover:text-slate-950 border border-amber-500/40 hover:border-amber-400 font-extrabold text-sm uppercase tracking-wider rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap">
+                        <button type="button" onclick="selectPackageForInquiry('zajfigyelés', 'CsendŐr – Zajfigyelés és szomszédvédelem')" class="w-full py-3 px-5 bg-slate-950 hover:bg-amber-400 text-amber-400 hover:text-slate-950 border border-amber-500/40 hover:border-amber-400 font-extrabold text-xs sm:text-sm uppercase tracking-wider rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap">
                             Ezt választom
                             <i data-lucide="arrow-right" class="w-4 h-4 shrink-0"></i>
                         </button>
@@ -724,71 +722,10 @@
 
             </div>
 
-            <!-- KEDVEZMÉNYEK: TÖBB LAKÁSOS + AJÁNLÓI VISSZATÉRÍTÉS -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-8">
-                <!-- Több lakásos kedvezmény -->
-                <div class="p-6 rounded-2xl bg-emerald-950/20 border border-emerald-500/35 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center gap-2.5 mb-3">
-                            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
-                                <i data-lucide="building-2" class="w-5 h-5"></i>
-                            </div>
-                            <h3 class="text-lg font-display font-extrabold text-white">Több lakásos ApartmanŐr kedvezmény</h3>
-                        </div>
-                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
-                            Ha több apartmanba kéri egyszerre az <strong class="text-white">ApartmanŐr</strong> csomagot, a kalkulátor automatikusan levonja a kedvezményt:
-                        </p>
-                    </div>
-                    <div class="grid grid-cols-3 gap-2 text-center">
-                        <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
-                            <div class="text-xs text-slate-400 font-semibold">2 apartman</div>
-                            <div class="text-sm sm:text-base font-display font-black text-emerald-400 tabular-nums">-20 000 Ft</div>
-                        </div>
-                        <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
-                            <div class="text-xs text-slate-400 font-semibold">3 apartman</div>
-                            <div class="text-sm sm:text-base font-display font-black text-emerald-400 tabular-nums">-40 000 Ft</div>
-                        </div>
-                        <div class="bg-slate-950/70 border border-emerald-500/35 rounded-xl p-2.5">
-                            <div class="text-xs text-slate-300 font-semibold">4+ apartman</div>
-                            <div class="text-sm sm:text-base font-display font-black text-emerald-300 tabular-nums">-60 000 Ft</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Ajánlói visszatérítés -->
-                <div class="p-6 rounded-2xl bg-sky-950/20 border border-sky-500/35 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center gap-2.5 mb-3">
-                            <div class="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 shrink-0">
-                                <i data-lucide="gift" class="w-5 h-5"></i>
-                            </div>
-                            <h3 class="text-lg font-display font-extrabold text-white">Ajánlói visszatérítés (10 000 – 25 000 Ft)</h3>
-                        </div>
-                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
-                            Ajánljon be egy másik szállásadót! Ha megvalósul a telepítése, az alábbi összeg visszajár Önnek:
-                        </p>
-                    </div>
-                    <div class="grid grid-cols-3 gap-2 text-center">
-                        <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
-                            <div class="text-xs text-slate-400 font-semibold">CsendŐr</div>
-                            <div class="text-sm sm:text-base font-display font-black text-sky-400 tabular-nums">+10 000 Ft</div>
-                        </div>
-                        <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
-                            <div class="text-xs text-slate-400 font-semibold">KlímaŐr</div>
-                            <div class="text-sm sm:text-base font-display font-black text-sky-400 tabular-nums">+15 000 Ft</div>
-                        </div>
-                        <div class="bg-slate-950/70 border border-sky-500/35 rounded-xl p-2.5">
-                            <div class="text-xs text-slate-300 font-semibold">ApartmanŐr</div>
-                            <div class="text-sm sm:text-base font-display font-black text-sky-300 tabular-nums">+25 000 Ft</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
             <!-- Rövid, egyértelmű nem-fix ár tájékoztató -->
-            <div class="mt-6 p-4 sm:p-5 rounded-2xl bg-slate-900/55 border border-slate-800/90 flex items-start gap-3">
+            <div class="mt-5 p-4 sm:px-5 sm:py-4 rounded-2xl bg-slate-900/55 border border-slate-800/90 flex items-start gap-3">
                 <i data-lucide="shield-check" class="w-5 h-5 text-sky-400 shrink-0 mt-0.5"></i>
-                <p class="text-sm text-slate-300 leading-relaxed">
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
                     <span class="font-bold text-white">Nem fix árak:</span> A feltüntetett összegek kiinduló irányárak. A pontos végösszeg a helyszíni adottságoktól, a klíma kompatibilitásától és az esetleges műszaki eltérésektől függ – a tételes ajánlatot mindig a felmérés után adom meg.
                 </p>
             </div>
@@ -804,7 +741,7 @@
 
 
         <!-- 8. IGÉNYFELMÉRŐ KONFIGURÁTOR -->
-        <section id="igenyfelmero" class="mb-24 md:mb-32 scroll-reveal">
+        <section id="igenyfelmero" class="mb-16 md:mb-20 scroll-reveal">
             <div class="text-center max-w-2xl mx-auto mb-10">
                 <span class="inline-flex px-3.5 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-xs sm:text-sm uppercase font-extrabold text-sky-400 tracking-widest mb-4">
                     Személyre szabott konfigurátor
@@ -1163,6 +1100,33 @@
             </div>
         </section>
 
+        <!-- BEMUTATKOZÁS (FŐOLDALON) -->
+        <section id="rolam" class="mb-16 md:mb-20 scroll-reveal">
+            <h3 class="section-title">
+                <i data-lucide="user" class="w-8 h-8 text-sky-400 shrink-0"></i>
+                Személyes támogatás: Nagy Levente
+            </h3>
+            <div class="flex flex-col md:flex-row items-center md:items-start gap-8 w-full bg-slate-900/45 border border-slate-800 rounded-[2rem] p-6 sm:p-8 backdrop-blur-xl relative overflow-hidden">
+                <div class="flex-shrink-0 w-[180px] sm:w-[210px] aspect-[3/4]">
+                    <img src="profil-helyiokos.jpg" alt="Nagy Levente – a HelyiOkos alapítója" loading="lazy" class="w-full h-full object-cover object-top rounded-2xl border border-slate-700/70 ring-1 ring-inset ring-slate-950/25 shadow-xl shadow-slate-950/60">
+                </div>
+                <div class="flex-1 text-left space-y-3.5">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 text-xs font-bold text-sky-400 uppercase tracking-wider">
+                        <i data-lucide="wrench" class="w-3.5 h-3.5 shrink-0"></i> Rendszer- és alkalmazásüzemeltető technikus
+                    </div>
+                    <p class="text-slate-100 text-lg leading-relaxed font-semibold">
+                        Nagy Levente vagyok, a HelyiOkos alapítója.
+                    </p>
+                    <p class="text-slate-300 text-base leading-relaxed">
+                        Célom, hogy az automatizálás szállásadóknak ne bonyolult és drága újdonság legyen, hanem a felesleges költség csökkentésével és a napi teendő egyszerűsítésével valódi segítséget adjon.
+                    </p>
+                    <p class="text-slate-200 text-base leading-relaxed font-medium">
+                        A felméréstől a telepítésen át a támogatásig személyesen foglalkozom minden projekttel Budapesten, Pest megyében és Komárom-Esztergom megyében.
+                    </p>
+                </div>
+            </div>
+        </section>
+
         <!-- 7. TOVÁBBI INFORMÁCIÓK / RÉSZLETESEBBEN (ALAPBÓL ZÁRT LENYITHATÓ PANEL) -->
         <section id="tovabbi-info" class="mb-16">
             <div class="bg-slate-900/50 border border-slate-800 rounded-3xl p-6 sm:p-8 backdrop-blur-xl text-center">
@@ -1170,10 +1134,10 @@
                     Részletes tudnivalók · Opcionális
                 </span>
                 <h2 class="text-xl sm:text-2xl font-display font-black text-white mb-2">
-                    Szeretne bővebben olvasni a modulokról, a gyakorlati működésről és a GYIK-ről?
+                    Szeretne bővebben olvasni a kedvezményekről, a modulokról és a GYIK-ről?
                 </h2>
                 <p class="text-sm sm:text-base text-slate-400 max-w-2xl mx-auto mb-6">
-                    Hogy az oldal gyorsan áttekinthető maradjon, a részletes magyarázatokat, a kiegészítő eszközöket, a bemutatkozást és a gyakori kérdéseket ide gyűjtöttem össze.
+                    Hogy az oldal gyorsan áttekinthető maradjon, a több lakásos és ajánlói kedvezményeket, a kiegészítő eszközöket, a részletes magyarázatokat és a gyakori kérdéseket ide gyűjtöttem össze.
                 </p>
                 <button type="button" id="toggle-details-btn" onclick="toggleDetailsDrawer()" aria-expanded="false" aria-controls="details-drawer" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-slate-950 hover:bg-slate-900 border border-sky-500/40 hover:border-sky-400 text-sky-400 font-extrabold text-sm uppercase tracking-wider rounded-xl transition-all cursor-pointer shadow-lg">
                     <span id="toggle-details-label">További információk megnyitása</span>
@@ -1184,6 +1148,77 @@
             <div id="details-drawer" class="details-drawer" data-open="false">
                 <div class="details-drawer-inner">
                     <div class="pt-12 space-y-20">
+
+                        <!-- KEDVEZMÉNYEK: TÖBB LAKÁSOS + AJÁNLÓI VISSZATÉRÍTÉS -->
+                        <section id="kedvezmenyek">
+                            <div class="text-center max-w-2xl mx-auto mb-8">
+                                <span class="inline-flex px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-xs sm:text-sm uppercase font-extrabold text-emerald-400 tracking-widest mb-3">
+                                    Elérhető kedvezmények
+                                </span>
+                                <h3 class="text-2xl sm:text-3xl font-display font-black text-white leading-tight">
+                                    Több lakásos kedvezmény és ajánlói visszatérítés
+                                </h3>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <!-- Több lakásos kedvezmény -->
+                                <div class="p-6 rounded-2xl bg-emerald-950/20 border border-emerald-500/35 flex flex-col justify-between">
+                                    <div>
+                                        <div class="flex items-center gap-2.5 mb-3">
+                                            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+                                                <i data-lucide="building-2" class="w-5 h-5"></i>
+                                            </div>
+                                            <h4 class="text-lg font-display font-extrabold text-white">Több lakásos ApartmanŐr kedvezmény</h4>
+                                        </div>
+                                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                                            Ha több apartmanba kéri egyszerre az <strong class="text-white">ApartmanŐr</strong> csomagot, a kalkulátor automatikusan levonja a kedvezményt:
+                                        </p>
+                                    </div>
+                                    <div class="grid grid-cols-3 gap-2 text-center">
+                                        <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
+                                            <div class="text-xs text-slate-400 font-semibold">2 apartman</div>
+                                            <div class="text-sm sm:text-base font-display font-black text-emerald-400 tabular-nums">-20 000 Ft</div>
+                                        </div>
+                                        <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
+                                            <div class="text-xs text-slate-400 font-semibold">3 apartman</div>
+                                            <div class="text-sm sm:text-base font-display font-black text-emerald-400 tabular-nums">-40 000 Ft</div>
+                                        </div>
+                                        <div class="bg-slate-950/70 border border-emerald-500/35 rounded-xl p-2.5">
+                                            <div class="text-xs text-slate-300 font-semibold">4+ apartman</div>
+                                            <div class="text-sm sm:text-base font-display font-black text-emerald-300 tabular-nums">-60 000 Ft</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Ajánlói visszatérítés -->
+                                <div class="p-6 rounded-2xl bg-sky-950/20 border border-sky-500/35 flex flex-col justify-between">
+                                    <div>
+                                        <div class="flex items-center gap-2.5 mb-3">
+                                            <div class="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 shrink-0">
+                                                <i data-lucide="gift" class="w-5 h-5"></i>
+                                            </div>
+                                            <h4 class="text-lg font-display font-extrabold text-white">Ajánlói visszatérítés (10 000 – 25 000 Ft)</h4>
+                                        </div>
+                                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                                            Ajánljon be egy másik szállásadót! Ha megvalósul a telepítése, az alábbi összeg visszajár Önnek:
+                                        </p>
+                                    </div>
+                                    <div class="grid grid-cols-3 gap-2 text-center">
+                                        <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
+                                            <div class="text-xs text-slate-400 font-semibold">CsendŐr</div>
+                                            <div class="text-sm sm:text-base font-display font-black text-sky-400 tabular-nums">+10 000 Ft</div>
+                                        </div>
+                                        <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
+                                            <div class="text-xs text-slate-400 font-semibold">KlímaŐr</div>
+                                            <div class="text-sm sm:text-base font-display font-black text-sky-400 tabular-nums">+15 000 Ft</div>
+                                        </div>
+                                        <div class="bg-slate-950/70 border border-sky-500/35 rounded-xl p-2.5">
+                                            <div class="text-xs text-slate-300 font-semibold">ApartmanŐr</div>
+                                            <div class="text-sm sm:text-base font-display font-black text-sky-300 tabular-nums">+25 000 Ft</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
 
                         <!-- A. PROBLÉMAFELVETÉS -->
                         <section id="problemak">
@@ -1408,34 +1443,7 @@
                             </ol>
                         </section>
 
-                        <!-- E. BEMUTATKOZÁS -->
-                        <section id="rolam">
-                            <h3 class="section-title">
-                                <i data-lucide="user" class="w-8 h-8 text-sky-400 shrink-0"></i>
-                                Személyes támogatás: Nagy Levente
-                            </h3>
-                            <div class="flex flex-col md:flex-row items-center md:items-start gap-8 w-full bg-slate-900/45 border border-slate-800 rounded-[2rem] p-6 sm:p-8 backdrop-blur-xl relative overflow-hidden">
-                                <div class="flex-shrink-0 w-[180px] sm:w-[210px] aspect-[3/4]">
-                                    <img src="profil.jpg" alt="Nagy Levente – a HelyiOkos alapítója" loading="lazy" class="w-full h-full object-cover rounded-2xl border-2 border-sky-500/20 shadow-lg">
-                                </div>
-                                <div class="flex-1 text-left space-y-3.5">
-                                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 text-xs font-bold text-sky-400 uppercase tracking-wider">
-                                        <i data-lucide="wrench" class="w-3.5 h-3.5 shrink-0"></i> Rendszer- és alkalmazásüzemeltető technikus
-                                    </div>
-                                    <p class="text-slate-100 text-lg leading-relaxed font-semibold">
-                                        Nagy Levente vagyok, a HelyiOkos alapítója.
-                                    </p>
-                                    <p class="text-slate-300 text-base leading-relaxed">
-                                        Célom, hogy az automatizálás szállásadóknak ne bonyolult és drága újdonság legyen, hanem a felesleges költség csökkentésével és a napi teendő egyszerűsítésével valódi segítséget adjon.
-                                    </p>
-                                    <p class="text-slate-200 text-base leading-relaxed font-medium">
-                                        A felméréstől a telepítésen át a támogatásig személyesen foglalkozom minden projekttel Budapesten, Pest megyében és Komárom-Esztergom megyében.
-                                    </p>
-                                </div>
-                            </div>
-                        </section>
-
-                        <!-- F. GYIK -->
+                        <!-- E. GYIK -->
                         <section id="gyik">
                             <div class="text-center max-w-2xl mx-auto mb-10">
                                 <span class="inline-flex px-3.5 py-1 rounded-full bg-slate-900 border border-slate-700 text-xs sm:text-sm uppercase font-extrabold text-sky-400 tracking-widest mb-3">
@@ -1659,7 +1667,7 @@
         window.lastGeneratedHostMailBody = "";
 
         // --- LENYITHATÓ TOVÁBBI INFORMÁCIÓK PANEL LOGIKA ---
-        const DETAIL_ANCHOR_IDS = ['tovabbi-info', 'problemak', 'kiegeszitok', 'gyakorlatban', 'folyamat', 'rolam', 'gyik'];
+        const DETAIL_ANCHOR_IDS = ['tovabbi-info', 'kedvezmenyek', 'problemak', 'kiegeszitok', 'gyakorlatban', 'folyamat', 'gyik'];
 
         window.setDetailsDrawerOpen = function(shouldOpen) {
             const drawer = document.getElementById('details-drawer');
